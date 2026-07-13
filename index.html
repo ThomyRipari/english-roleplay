@@ -1,0 +1,1924 @@
+<title>Long Time No See — 100 role-plays</title>
+<style>
+  :root {
+    --paper: #F4F6F4;
+    --panel: #FFFFFF;
+    --ink: #16201C;
+    --muted: #5F6E68;
+    --line: #DDE3DF;
+    --a: #0D6A62;
+    --a-soft: #E2EFEC;
+    --b: #8A3E63;
+    --b-soft: #F6E7EE;
+    --good: #2E7D5B;
+    --surprise: #9A6A05;
+    --setback: #A6493C;
+    --mask: #E6EAE7;
+    --focus: #0D6A62;
+    --shadow: 0 1px 2px rgba(22, 32, 28, .06), 0 8px 24px -16px rgba(22, 32, 28, .28);
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #101512;
+      --panel: #181F1B;
+      --ink: #E7EDE9;
+      --muted: #93A29B;
+      --line: #2A342E;
+      --a: #57C2B2;
+      --a-soft: #14302C;
+      --b: #E294B8;
+      --b-soft: #33202A;
+      --good: #6FC79A;
+      --surprise: #D8A93F;
+      --setback: #E08878;
+      --mask: #26302B;
+      --focus: #57C2B2;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px -18px rgba(0, 0, 0, .8);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #F4F6F4; --panel: #FFFFFF; --ink: #16201C; --muted: #5F6E68; --line: #DDE3DF;
+    --a: #0D6A62; --a-soft: #E2EFEC; --b: #8A3E63; --b-soft: #F6E7EE;
+    --good: #2E7D5B; --surprise: #9A6A05; --setback: #A6493C; --mask: #E6EAE7; --focus: #0D6A62;
+    --shadow: 0 1px 2px rgba(22, 32, 28, .06), 0 8px 24px -16px rgba(22, 32, 28, .28);
+  }
+  :root[data-theme="dark"] {
+    --paper: #101512; --panel: #181F1B; --ink: #E7EDE9; --muted: #93A29B; --line: #2A342E;
+    --a: #57C2B2; --a-soft: #14302C; --b: #E294B8; --b-soft: #33202A;
+    --good: #6FC79A; --surprise: #D8A93F; --setback: #E08878; --mask: #26302B; --focus: #57C2B2;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px -18px rgba(0, 0, 0, .8);
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 20px 96px; }
+
+  /* ---------- masthead ---------- */
+  .masthead { padding: 44px 0 22px; border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 10px;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 6vw, 44px);
+    line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -.01em;
+  }
+  h1 em { font-style: italic; color: var(--a); }
+  .lede { color: var(--muted); margin: 12px 0 0; max-width: 58ch; font-size: 15px; }
+
+  /* ---------- toolbar ---------- */
+  .toolbar {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); margin-right: 2px;
+  }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel); }
+  .seg button {
+    font: inherit; font-size: 13px; padding: 7px 14px; border: 0; background: transparent;
+    color: var(--muted); cursor: pointer; white-space: nowrap;
+  }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--a); color: var(--panel); }
+  .seg button:hover:not([aria-pressed="true"]) { color: var(--ink); }
+  .chip {
+    font: inherit; font-size: 12px; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+  }
+  .chip[aria-pressed="true"] { border-color: currentColor; }
+  .chip.good[aria-pressed="true"] { color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); }
+  .chip.surprise[aria-pressed="true"] { color: var(--surprise); background: color-mix(in srgb, var(--surprise) 12%, transparent); }
+  .chip.setback[aria-pressed="true"] { color: var(--setback); background: color-mix(in srgb, var(--setback) 12%, transparent); }
+  .chip.all[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  input[type="search"] {
+    flex: 1 1 200px; min-width: 160px; font: inherit; font-size: 14px; padding: 8px 12px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink);
+  }
+  input[type="search"]::placeholder { color: var(--muted); }
+  .ghost {
+    font: inherit; font-size: 13px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  }
+  .ghost:hover { border-color: var(--a); color: var(--a); }
+  :is(button, input, a):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .count { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: auto; }
+
+  /* ---------- cards ---------- */
+  .deck { display: flex; flex-direction: column; gap: 16px; padding-top: 22px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px 16px; box-shadow: var(--shadow); scroll-margin-top: 140px;
+  }
+  .card.flash { animation: flash 1.4s ease-out; }
+  @keyframes flash { from { border-color: var(--a); box-shadow: 0 0 0 3px var(--a-soft); } }
+  @media (prefers-reduced-motion: reduce) { .card.flash { animation: none; } }
+  .card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .num { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .card-head h2 { font-family: var(--serif); font-weight: 400; font-size: 19px; margin: 0; flex: 1 1 auto; }
+  .tone {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .tone.good { color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); }
+  .tone.surprise { color: var(--surprise); background: color-mix(in srgb, var(--surprise) 14%, transparent); }
+  .tone.setback { color: var(--setback); background: color-mix(in srgb, var(--setback) 12%, transparent); }
+
+  .turns { display: flex; flex-direction: column; gap: 9px; margin: 16px 0 0; }
+  .turn { display: grid; grid-template-columns: 62px 1fr; gap: 10px; align-items: start; }
+  .who {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+    padding: 3px 0 0; text-align: right; white-space: nowrap;
+  }
+  .turn[data-role="A"] .who { color: var(--a); }
+  .turn[data-role="B"] .who { color: var(--b); }
+  .txt { border-left: 2px solid transparent; padding-left: 10px; font-size: 15px; }
+  .turn[data-role="A"] .txt { border-color: var(--a-soft); }
+  .turn[data-role="B"] .txt { border-color: var(--b-soft); }
+  .txt b { font-weight: 600; color: var(--a); }
+  .turn[data-role="B"] .txt b { color: var(--b); }
+
+  .deck.mask-A .turn[data-role="A"]:not(.revealed) .txt,
+  .deck.mask-B .turn[data-role="B"]:not(.revealed) .txt {
+    color: transparent; background: var(--mask); border-radius: 5px; cursor: pointer;
+    user-select: none;
+  }
+  .deck.mask-A .turn[data-role="A"]:not(.revealed) .txt b,
+  .deck.mask-B .turn[data-role="B"]:not(.revealed) .txt b { color: transparent; }
+  .deck.mask-A .turn[data-role="A"]:not(.revealed) .txt::after,
+  .deck.mask-B .turn[data-role="B"]:not(.revealed) .txt::after {
+    content: "your line — tap to check";
+    position: absolute; margin-top: -1.55em; margin-left: 0;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--muted);
+  }
+  .deck.mask-A .turn[data-role="A"] .txt,
+  .deck.mask-B .turn[data-role="B"] .txt { position: relative; }
+
+  .key {
+    margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed var(--line);
+    font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--muted);
+  }
+  .key strong { color: var(--ink); font-weight: 500; }
+
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; font-size: 15px; }
+
+  footer {
+    border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px;
+    font-size: 13px; color: var(--muted);
+  }
+
+  @media print {
+    .toolbar, footer { display: none; }
+    .card { break-inside: avoid; box-shadow: none; }
+    .deck.mask-A .turn .txt, .deck.mask-B .turn .txt { color: var(--ink) !important; background: none !important; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">Oral exam · role-play practice · Thomy &amp; Mili</p>
+    <h1>Long time no see — <em>guess what?</em></h1>
+    <p class="lede">100 short conversations. Student A meets Student B after a long time and shares some important news; Student B reacts with interest or surprise and asks questions. Pick a deck, hide your own lines, and try to say them before you check.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="row">
+      <span class="label">Deck</span>
+      <div class="seg" id="deckSeg">
+        <button data-deck="0" aria-pressed="false">Thomy tells the news</button>
+        <button data-deck="1" aria-pressed="true">Mili tells the news</button>
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="row">
+      <span class="label">Practice</span>
+      <div class="seg" id="maskSeg">
+        <button data-mask="none" aria-pressed="true">Show all</button>
+        <button data-mask="A" aria-pressed="false">Hide A</button>
+        <button data-mask="B" aria-pressed="false">Hide B</button>
+      </div>
+      <button class="ghost" id="randomBtn">Random</button>
+    </div>
+    <div class="row">
+      <input type="search" id="search" placeholder="Search news, words, expressions…" aria-label="Search dialogues">
+      <button class="chip all" data-tone="all" aria-pressed="true">All</button>
+      <button class="chip good" data-tone="good" aria-pressed="false">Good news</button>
+      <button class="chip surprise" data-tone="surprise" aria-pressed="false">Surprising</button>
+      <button class="chip setback" data-tone="setback" aria-pressed="false">Setback</button>
+    </div>
+  </div>
+
+  <main class="deck" id="deck"></main>
+
+  <footer>
+    <p>Deck 1 — <strong>A = Thomy</strong> (web developer &amp; trader), <strong>B = Mili</strong>. Deck 2 — <strong>A = Mili</strong> (women's clothing brand), <strong>B = Thomy</strong>. Bold text marks the target grammar and the reaction phrases.</p>
+  </footer>
+</div>
+
+<script>
+  // Deck 1: A = Thomy (news about dev work + trading). B = Mili (reacts).
+  const THOMY_NEWS = [
+    { id: 1, title: "A remote job for a company abroad", tone: "good",
+      focus: "<strong>I've just got…</strong> (Present Perfect for news) · <strong>I've been working…</strong> (duration) · Reactions: I don't believe it! / Really? / That's amazing! / Good for you!",
+      lines: [
+        ["A", "Mili? <b>I don't believe it!</b> Is that really you?"],
+        ["B", "Thomy! It's been ages! How have you been?"],
+        ["A", "Very well, actually. <b>I've just got</b> a new job."],
+        ["B", "<b>Really?</b> Tell me more. Who are you working for?"],
+        ["A", "A software company from Spain. <b>I've been working</b> for them for two months."],
+        ["B", "<b>That's amazing!</b> Do you have to travel there?"],
+        ["A", "Not for now, it's fully remote. And they pay me in euros."],
+        ["B", "<b>Good for you!</b> You've always wanted to work abroad."],
+        ["A", "I know. Let's have a coffee and I'll tell you everything."],
+        ["B", "I'd love to! Look, I have to run now, but text me tonight."],
+        ["A", "I will. It's been so good to see you. Bye, Mili!"]
+      ] },
+
+    { id: 2, title: "Promoted to team leader", tone: "good",
+      focus: "<strong>I've been promoted</strong> (Present Perfect passive) · Past Simple for details · Reactions: Wow! / Congratulations! / How fantastic!",
+      lines: [
+        ["A", "Hi Mili! Long time no see!"],
+        ["B", "Thomy! What a surprise! What have you been up to?"],
+        ["A", "Well, <b>I've been promoted</b>. I'm the leader of my team now."],
+        ["B", "<b>Wow! Congratulations!</b> When did that happen?"],
+        ["A", "They told me last month, after we finished a big project."],
+        ["B", "<b>How fantastic!</b> And how many people do you have in your team?"],
+        ["A", "Six developers. It's a bit scary, to be honest."],
+        ["B", "Don't worry, you'll be great. <b>You deserve it!</b>"],
+        ["A", "Thanks! I really needed to hear that."],
+        ["B", "Any time! Sorry, I must go — I'm late for the workshop."],
+        ["A", "Go, go! Let's celebrate on Friday. Bye!"]
+      ] },
+
+    { id: 3, title: "Quitting the office to go freelance", tone: "surprise",
+      focus: "<strong>I've decided to…</strong> · <strong>Have you ever…?</strong> · Reactions: You're kidding! / Are you serious? / That's brave!",
+      lines: [
+        ["A", "Hey Mili! I haven't seen you since last summer!"],
+        ["B", "Thomy! You look different. Something has changed, hasn't it?"],
+        ["A", "You're right. <b>I've quit</b> my job. I'm freelance now."],
+        ["B", "<b>You're kidding! Are you serious?</b> Why did you do that?"],
+        ["A", "I was tired of the office. <b>I've decided to</b> work for my own clients."],
+        ["B", "<b>That's brave!</b> And have you found any clients yet?"],
+        ["A", "Three so far, and one of them pays me very well."],
+        ["B", "<b>That's great news.</b> I'm really happy for you."],
+        ["A", "Thanks. It's the best decision I've ever made."],
+        ["B", "I can see that in your face. Listen, I have to run."],
+        ["A", "No problem. Let's have dinner next week. Take care!"]
+      ] },
+
+    { id: 4, title: "His own app has real users", tone: "good",
+      focus: "<strong>How long have you been…?</strong> · numbers &amp; results · Reactions: No way! / That's incredible! / Well done!",
+      lines: [
+        ["A", "Mili! I was hoping to see you!"],
+        ["B", "Hi Thomy! It's been months! Any news?"],
+        ["A", "A lot, actually. <b>I've built</b> my own app, and people are using it."],
+        ["B", "<b>No way!</b> How many users have you got?"],
+        ["A", "About four thousand. <b>I've been working</b> on it every night since January."],
+        ["B", "<b>That's incredible!</b> And are you making money from it?"],
+        ["A", "A little. Two hundred people pay a monthly subscription."],
+        ["B", "<b>Well done!</b> You must be exhausted, though."],
+        ["A", "I am, but it's worth it. Come on, let me show you."],
+        ["B", "I'd love to see it, but I'm late for a meeting. Send me the link!"],
+        ["A", "I will, tonight. It's been great to see you. Bye!"]
+      ] },
+
+    { id: 5, title: "His best month ever in trading", tone: "surprise",
+      focus: "<strong>I've made / I've been trading…</strong> · Past Simple for the story · Reactions: You must be joking! / Seriously? / Lucky you!",
+      lines: [
+        ["A", "Hello Mili! Guess what — I have some news."],
+        ["B", "Thomy! Hi! Go on, I'm listening."],
+        ["A", "<b>I've had</b> my best month ever with my trades."],
+        ["B", "<b>Seriously?</b> How much have you made, if you don't mind me asking?"],
+        ["A", "Enough to pay a year of rent. It happened in three weeks."],
+        ["B", "<b>You must be joking! Lucky you!</b> How long have you been trading?"],
+        ["A", "Almost three years now. I lost money at the beginning, believe me."],
+        ["B", "<b>Really?</b> So what has changed?"],
+        ["A", "Patience. I only take a trade when the plan is perfect."],
+        ["B", "That's a good lesson for business too. Oh, I have to go!"],
+        ["A", "Go on, then. Let's have a coffee on Sunday. See you!"]
+      ] },
+
+    { id: 6, title: "He has bought his first flat", tone: "good",
+      focus: "<strong>I've bought…</strong> · <strong>Have you moved in yet?</strong> (yet / already) · Reactions: Wow! / Congratulations! / I'm so happy for you!",
+      lines: [
+        ["A", "Hi Mili! I can't believe I've run into you!"],
+        ["B", "Thomy! How are you? You look really happy."],
+        ["A", "I am. <b>I've bought</b> my first flat!"],
+        ["B", "<b>Wow! Congratulations!</b> Have you moved in <b>yet</b>?"],
+        ["A", "Not yet. I get the keys in two weeks."],
+        ["B", "<b>How fantastic!</b> Where is it?"],
+        ["A", "Near the park. It's small, but it has a great view."],
+        ["B", "<b>I'm so happy for you!</b> You've worked so hard for this."],
+        ["A", "Thank you! You're invited to the party, of course."],
+        ["B", "I wouldn't miss it! Right, I must run to the workshop."],
+        ["A", "See you at the party, then. Take care, Mili!"]
+      ] },
+
+    { id: 7, title: "A talk at a tech conference", tone: "good",
+      focus: "<strong>I've been invited to…</strong> · future with <em>going to</em> · Reactions: Really? / That's brilliant! / Aren't you nervous?",
+      lines: [
+        ["A", "Mili! It's been such a long time!"],
+        ["B", "Thomy! I've missed you! What's new?"],
+        ["A", "<b>I've been invited</b> to speak at a conference in Buenos Aires."],
+        ["B", "<b>Really? That's brilliant!</b> What are you going to talk about?"],
+        ["A", "About how I built my app. I'm <b>going to</b> speak for thirty minutes."],
+        ["B", "<b>Aren't you nervous?</b> How many people will be there?"],
+        ["A", "Around three hundred. I'm terrified, honestly!"],
+        ["B", "You'll be fine. <b>Good for you</b> for saying yes!"],
+        ["A", "Thanks. Come with me, I have a free ticket."],
+        ["B", "Really? I'd love to! Let's talk about it tomorrow, I'm late."],
+        ["A", "Perfect. I'll call you tonight. Bye!"]
+      ] },
+
+    { id: 8, title: "He lost money on a bad trade", tone: "setback",
+      focus: "Bad news: <strong>That's a pity / Oh no! / I'm sorry to hear that</strong> · <strong>have learnt</strong> a lesson",
+      lines: [
+        ["A", "Hi Mili. Long time no see."],
+        ["B", "Thomy! What's wrong? You don't look very well."],
+        ["A", "<b>I've lost</b> quite a lot of money in the market this month."],
+        ["B", "<b>Oh no! I'm so sorry to hear that.</b> What happened?"],
+        ["A", "I broke my own rules. I didn't use a stop loss."],
+        ["B", "<b>That's a pity.</b> Are you going to give up?"],
+        ["A", "No way. <b>I've learnt</b> the lesson, and I'll never do it again."],
+        ["B", "<b>Good for you.</b> That's the right attitude."],
+        ["A", "Thanks. Talking about it already makes me feel better."],
+        ["B", "That's what friends are for. Listen, I have to go."],
+        ["A", "Of course. Let's meet on Saturday. Take care!"]
+      ] },
+
+    { id: 9, title: "A client from Japan", tone: "surprise",
+      focus: "Present Perfect + <em>since</em> · time zones · Reactions: You're joking! / How come? / That sounds exciting!",
+      lines: [
+        ["A", "Mili! How are you? We haven't seen each other for ages."],
+        ["B", "I'm great! And you? You look tired."],
+        ["A", "I am, a bit. <b>I've started</b> working with a client from Japan."],
+        ["B", "<b>You're joking!</b> From Japan? <b>How come?</b>"],
+        ["A", "He found my portfolio online and wrote to me last month."],
+        ["B", "<b>That sounds exciting!</b> But what about the time difference?"],
+        ["A", "That's the problem. <b>I've been waking up</b> at five every morning <b>since</b> May."],
+        ["B", "<b>Poor you!</b> But I suppose he pays well."],
+        ["A", "Very well. Three more months and I can buy a car."],
+        ["B", "Then it's worth it! Sorry, my bus is coming."],
+        ["A", "Go! Let's have lunch next week. Bye, Mili!"]
+      ] },
+
+    { id: 10, title: "He has started teaching programming", tone: "good",
+      focus: "<strong>I've been teaching…</strong> · <em>How long…?</em> · Reactions: That's interesting! / Tell me more!",
+      lines: [
+        ["A", "Hello Mili! What a coincidence!"],
+        ["B", "Thomy! It must be a year since we last met. How are things?"],
+        ["A", "Busy. <b>I've started</b> teaching programming at night."],
+        ["B", "<b>Really? That's interesting!</b> Where do you teach?"],
+        ["A", "At a bootcamp downtown. <b>I've been teaching</b> there since March."],
+        ["B", "<b>Tell me more!</b> What are your students like?"],
+        ["A", "Most of them are older than me and changing careers."],
+        ["B", "<b>How fantastic!</b> Do you enjoy it?"],
+        ["A", "I love it. I've never felt so useful."],
+        ["B", "That's beautiful. I have to run, but promise you'll call me."],
+        ["A", "I promise. See you soon. Bye!"]
+      ] },
+
+    { id: 11, title: "He won a hackathon", tone: "surprise",
+      focus: "<strong>We've won…</strong> · Past Simple details · Reactions: Get out of here! / You're kidding! / Congratulations!",
+      lines: [
+        ["A", "Hi Mili! Hey! Do you have a minute?"],
+        ["B", "Of course! It's been ages. What's going on?"],
+        ["A", "<b>My team has won</b> a hackathon in Córdoba."],
+        ["B", "<b>You're kidding!</b> A hackathon? What's the prize?"],
+        ["A", "Five thousand dollars and a mentorship programme."],
+        ["B", "<b>I don't believe it! Congratulations!</b> How long did it last?"],
+        ["A", "Forty-eight hours. We slept about four hours in total."],
+        ["B", "<b>Wow!</b> And what are you going to do with the money?"],
+        ["A", "Save half and invest the rest. Old habits!"],
+        ["B", "Ha! Some things never change. Right, I must go."],
+        ["A", "Me too. Let's celebrate on Friday. See you!"]
+      ] },
+
+    { id: 12, title: "Laid off — and then a better job", tone: "setback",
+      focus: "Bad news then good news · <strong>I've found…</strong> · Reactions: Oh no! / What a shame! / That's a relief!",
+      lines: [
+        ["A", "Mili! I haven't seen you since December!"],
+        ["B", "Thomy! How's work? Still at the same company?"],
+        ["A", "Actually, no. <b>They made me redundant</b> in April."],
+        ["B", "<b>Oh no! What a shame!</b> Are you all right?"],
+        ["A", "I was worried at first, but <b>I've already found</b> something better."],
+        ["B", "<b>That's a relief!</b> Where are you working now?"],
+        ["A", "For a startup. Better salary and I work from home."],
+        ["B", "<b>That's great news.</b> So it was a blessing in disguise!"],
+        ["A", "Exactly. Sometimes bad news isn't bad news at all."],
+        ["B", "Very true. Listen, I have to run — I have a delivery."],
+        ["A", "No worries. Let's have a coffee soon. Take care!"]
+      ] },
+
+    { id: 13, title: "A trading newsletter with subscribers", tone: "good",
+      focus: "<strong>I've been writing…</strong> · numbers · Reactions: Really? / That's impressive! / How did that happen?",
+      lines: [
+        ["A", "Hi Mili! Over here!"],
+        ["B", "Thomy! What a surprise! How have you been?"],
+        ["A", "Really good. <b>I've started</b> a newsletter about trading."],
+        ["B", "<b>Really? How did that happen?</b>"],
+        ["A", "I wrote one post about my mistakes and it went viral."],
+        ["B", "<b>That's impressive!</b> How many readers have you got?"],
+        ["A", "Nine hundred. <b>I've been writing</b> every Sunday since February."],
+        ["B", "<b>Wow! Good for you!</b> Send me the link, I want to read it."],
+        ["A", "Of course. I'll send it to you tonight."],
+        ["B", "Perfect. I'm late, so I'd better go."],
+        ["A", "Go on. It's been lovely to see you. Bye!"]
+      ] },
+    { id: 14, title: "Moving to another city for work", tone: "surprise",
+      focus: "<strong>I'm moving…</strong> (Present Continuous for future) · <strong>I've accepted…</strong> · Reactions: No! / When are you leaving? / I'll miss you!",
+      lines: [
+        ["A", "Mili! I'm so glad I've found you. I have something to tell you."],
+        ["B", "That sounds serious. What is it?"],
+        ["A", "<b>I've accepted</b> a job in Barcelona. <b>I'm moving</b> in September."],
+        ["B", "<b>What? I don't believe it!</b> Are you serious?"],
+        ["A", "Completely. I've signed the contract already."],
+        ["B", "<b>Wow!</b> How long are you going to stay there?"],
+        ["A", "Two years, at least. Maybe more."],
+        ["B", "<b>I'm happy for you, but I'll miss you!</b> Promise you'll call."],
+        ["A", "Every week, I promise. And you'll come and visit me."],
+        ["B", "Try to stop me! Now I have to run, sorry."],
+        ["A", "Don't worry. Let's have dinner before I leave. Bye!"]
+      ] },
+
+    { id: 15, title: "A trading bot that works while he sleeps", tone: "surprise",
+      focus: "<strong>I've built / It's been running…</strong> · Reactions: You're kidding! / Does it really work? / That's clever!",
+      lines: [
+        ["A", "Mili! Hi! It's been such a long time."],
+        ["B", "Thomy! Yes! Are you still trading?"],
+        ["A", "I am, but now <b>I've built</b> a robot that trades for me."],
+        ["B", "<b>You're kidding! Does it really work?</b>"],
+        ["A", "So far, yes. <b>It's been running</b> for six weeks without any problems."],
+        ["B", "<b>That's clever!</b> Aren't you afraid it will lose your money?"],
+        ["A", "A little, so I only use a small part of my account."],
+        ["B", "<b>That sounds sensible.</b> Could it work for my business too?"],
+        ["A", "Not for clothes, I'm afraid! But I can help you with other things."],
+        ["B", "I'll hold you to that! Sorry, I must go."],
+        ["A", "Call me this week and we'll look at it. See you!"]
+      ] },
+
+    { id: 16, title: "Doubling his freelance rate", tone: "good",
+      focus: "<strong>I've raised…</strong> · Past Simple: <em>Did they say yes?</em> · Reactions: Good for you! / That took courage!",
+      lines: [
+        ["A", "Mili! How lovely to see you!"],
+        ["B", "Thomy! You look very confident today. What's happened?"],
+        ["A", "<b>I've doubled</b> my prices, and my clients have said yes."],
+        ["B", "<b>Really? All of them?</b>"],
+        ["A", "Two of them, yes. One left, but I don't miss him."],
+        ["B", "<b>Good for you! That took courage.</b> How did you tell them?"],
+        ["A", "I sent an email and I didn't sleep that night!"],
+        ["B", "<b>I can imagine!</b> So now you're earning more and working less."],
+        ["A", "Exactly. I should have done it a year ago."],
+        ["B", "Better late than never! Oh, I'm late — I have to go."],
+        ["A", "Go, go. Let's have a coffee on Saturday. Bye!"]
+      ] },
+
+    { id: 17, title: "An open-source project people love", tone: "good",
+      focus: "<strong>has become / people have started…</strong> · Reactions: Wow! / That's amazing! / You must be proud!",
+      lines: [
+        ["A", "Hello Mili! It's been ages! How are you?"],
+        ["B", "Great! And you? Any news?"],
+        ["A", "Yes! <b>I've published</b> a free tool for developers, and it's become popular."],
+        ["B", "<b>That's amazing!</b> What does it do exactly?"],
+        ["A", "It helps you find errors in your code before you publish it."],
+        ["B", "<b>Wow!</b> How many people are using it?"],
+        ["A", "Twelve thousand have downloaded it. Companies write to thank me!"],
+        ["B", "<b>You must be so proud!</b> Are you making money from it?"],
+        ["A", "Not yet, but it has brought me two clients already."],
+        ["B", "That's what matters. Listen, I have to run."],
+        ["A", "Same here. Let's catch up properly next week. Take care!"]
+      ] },
+
+    { id: 18, title: "He has started his own company", tone: "surprise",
+      focus: "<strong>We've founded / We've been planning…</strong> · Reactions: I can't believe it! / Tell me everything!",
+      lines: [
+        ["A", "Mili! You'll never guess what I've done."],
+        ["B", "Go on, tell me! Don't keep me waiting."],
+        ["A", "<b>I've started</b> my own company with a friend from university."],
+        ["B", "<b>I can't believe it! Tell me everything!</b>"],
+        ["A", "<b>We've been planning</b> it for a year. We build websites for small shops."],
+        ["B", "<b>How exciting!</b> Have you got any clients yet?"],
+        ["A", "Five, and one of them is a restaurant chain."],
+        ["B", "<b>That's fantastic! Congratulations!</b>"],
+        ["A", "Thanks! Actually, we could build one for your brand."],
+        ["B", "Yes, please! Let's talk on Monday — I'm late now."],
+        ["A", "Monday it is. Bye, Mili!"]
+      ] },
+
+    { id: 19, title: "Four-day working week", tone: "good",
+      focus: "<strong>They've changed…</strong> · <em>What do you do with…?</em> · Reactions: Lucky you! / That sounds perfect!",
+      lines: [
+        ["A", "Hi Mili! I've been meaning to call you for weeks."],
+        ["B", "Same here! So, what's new in your life?"],
+        ["A", "<b>My company has changed</b> to a four-day week."],
+        ["B", "<b>Lucky you!</b> Do you earn the same money?"],
+        ["A", "Exactly the same. We just work harder from Monday to Thursday."],
+        ["B", "<b>That sounds perfect!</b> What do you do on Fridays?"],
+        ["A", "<b>I've been studying</b> the markets and going to the gym."],
+        ["B", "<b>Good for you!</b> I wish I could do that."],
+        ["A", "You're the boss of your own brand — you can decide!"],
+        ["B", "You're right! Right, I must go back to work."],
+        ["A", "Ha! Enjoy your Friday. See you soon!"]
+      ] },
+
+    { id: 20, title: "Working with artificial intelligence", tone: "good",
+      focus: "<strong>I've been learning…</strong> · <em>Have you ever…?</em> · Reactions: Really? / That's the future! / Is it difficult?",
+      lines: [
+        ["A", "Hello Mili! Hello! Long time no see."],
+        ["B", "Thomy! Tell me, are you still working with websites?"],
+        ["A", "Not only that. <b>I've been learning</b> to build AI assistants."],
+        ["B", "<b>Really? That's the future!</b> Is it difficult?"],
+        ["A", "At first it was, but <b>I've done</b> two projects already."],
+        ["B", "<b>Wow!</b> Have you ever thought about a tool for shops?"],
+        ["A", "Funny you say that. I've just finished one that answers customers."],
+        ["B", "<b>That's exactly what I need!</b> Can you show me?"],
+        ["A", "Sure. Let's meet on Saturday and I'll set it up for you."],
+        ["B", "Perfect! I have to run now, I'm late."],
+        ["A", "See you on Saturday, then. Take care!"]
+      ] },
+
+    { id: 21, title: "Buying a car with his savings", tone: "good",
+      focus: "<strong>I've finally bought…</strong> · <em>How long did it take?</em> · Reactions: At last! / Well done! / What colour is it?",
+      lines: [
+        ["A", "Hi Mili! Look outside — do you see that grey car?"],
+        ["B", "Yes, why? Don't tell me it's yours!"],
+        ["A", "It is! <b>I've finally bought</b> a car."],
+        ["B", "<b>No way! Well done!</b> How long have you been saving?"],
+        ["A", "Two years. Half from my job and half from my investments."],
+        ["B", "<b>That's impressive!</b> Is it new or second-hand?"],
+        ["A", "Second-hand, but it's in perfect condition."],
+        ["B", "<b>Good for you!</b> You've never had a car before, have you?"],
+        ["A", "Never. Get in, I'll drive you home."],
+        ["B", "That's very kind, but my sister is picking me up. Next time!"],
+        ["A", "Next time, then. It's been great to see you. Take care!"]
+      ] },
+
+    { id: 22, title: "A stressful year — and a month off", tone: "setback",
+      focus: "<strong>I've been feeling…</strong> · <em>burnt out</em> · Reactions: Poor you! / That's terrible! / You need a rest",
+      lines: [
+        ["A", "Mili! Hi. Sorry, I've been terrible at answering messages."],
+        ["B", "Don't worry. But you look exhausted. What's the matter?"],
+        ["A", "<b>I've been working</b> twelve hours a day and I've burnt out."],
+        ["B", "<b>Oh no! Poor you!</b> That's not healthy at all."],
+        ["A", "I know. So <b>I've asked</b> for a month off."],
+        ["B", "<b>That's a good decision.</b> What are you going to do?"],
+        ["A", "Nothing! Sleep, read and go to the mountains."],
+        ["B", "<b>That sounds perfect.</b> Promise me you won't open your laptop."],
+        ["A", "I promise. Well, maybe just for the markets!"],
+        ["B", "I knew it! Listen, I have to go, but call me when you're back."],
+        ["A", "I will. Have a good week. Bye, Mili!"]
+      ] },
+
+    { id: 23, title: "He has started investing for the long term", tone: "good",
+      focus: "<strong>I've changed / I've been investing…</strong> · Reactions: That sounds wise / Really? / Can you teach me?",
+      lines: [
+        ["A", "Mili! How are you? It's been such a long time!"],
+        ["B", "I'm fine! Still taking risks in the markets?"],
+        ["A", "Less than before. <b>I've changed</b> my strategy completely."],
+        ["B", "<b>Really?</b> In what way?"],
+        ["A", "<b>I've been investing</b> in index funds every month. It's boring but it works."],
+        ["B", "<b>That sounds wise.</b> How much do you invest?"],
+        ["A", "Twenty per cent of everything I earn. I don't even look at it."],
+        ["B", "<b>Good for you! Could you teach me?</b> I have no idea about money."],
+        ["A", "Of course. It's easier than sewing a dress, believe me!"],
+        ["B", "We'll see about that! Sorry, I really have to run."],
+        ["A", "Go on. Let's start next Sunday. See you!"]
+      ] },
+
+    { id: 24, title: "His portfolio site brought him a big client", tone: "good",
+      focus: "<strong>has contacted / I've signed…</strong> · Reactions: You're joking! / How amazing! / What luck!",
+      lines: [
+        ["A", "Hi Mili! I've got news, and it's good."],
+        ["B", "Perfect, I love good news. Go on!"],
+        ["A", "A company from Germany <b>has contacted</b> me. They want to work with me."],
+        ["B", "<b>You're joking! How did they find you?</b>"],
+        ["A", "Through my website. I redesigned it in January."],
+        ["B", "<b>What luck!</b> Have you signed the contract yet?"],
+        ["A", "<b>I've already signed</b> it. I start on Monday."],
+        ["B", "<b>How amazing! Congratulations!</b> We have to celebrate."],
+        ["A", "Definitely. Dinner is on me this time!"],
+        ["B", "I love the sound of that! Friday, then?"],
+        ["A", "Friday, perfect. I have to run now — take care!"]
+      ] },
+
+    { id: 25, title: "Teaching his dad to invest", tone: "good",
+      focus: "<strong>I've been teaching…</strong> · family news · Reactions: How sweet! / Really? / That's lovely!",
+      lines: [
+        ["A", "Hello Mili! Hi! How's everything?"],
+        ["B", "All good! And you? What have you been doing lately?"],
+        ["A", "Something different. <b>I've been teaching</b> my dad to invest."],
+        ["B", "<b>Really? How sweet!</b> Is he a good student?"],
+        ["A", "Terrible! He wants to buy everything at the same time."],
+        ["B", "<b>That's so funny!</b> Has he made any money?"],
+        ["A", "A little, yes. He's very proud of himself."],
+        ["B", "<b>That's lovely.</b> Your family must be so proud of you."],
+        ["A", "They are. It's the best part of all this, honestly."],
+        ["B", "That's lovely. Oh no, look at the time — I must go."],
+        ["A", "Me too. Let's have a coffee next week. Bye!"]
+      ] },
+
+    { id: 26, title: "A YouTube channel about code and money", tone: "surprise",
+      focus: "<strong>I've started / I've been posting…</strong> · Reactions: Get out of here! / Are you famous now? / Send me the link!",
+      lines: [
+        ["A", "Mili! Do you still not follow me online?"],
+        ["B", "What do you mean? Have you become an influencer or something?"],
+        ["A", "Almost! <b>I've started</b> a YouTube channel about coding and trading."],
+        ["B", "<b>You're kidding! Are you famous now?</b>"],
+        ["A", "Not at all, but <b>I've got</b> six thousand subscribers."],
+        ["B", "<b>Six thousand? That's a lot!</b> How often do you post?"],
+        ["A", "Twice a week. <b>I've been filming</b> every Sunday since March."],
+        ["B", "<b>Wow, good for you! Send me the link!</b>"],
+        ["A", "I will. And be honest with me about the videos, please."],
+        ["B", "Always! Right, I have to run to the shop."],
+        ["A", "Go, go. Let's talk on Sunday. See you!"]
+      ] },
+    { id: 27, title: "His first business trip abroad", tone: "good",
+      focus: "<strong>They've sent me…</strong> · <em>Have you ever been…?</em> · Reactions: How exciting! / Really? / I'm jealous!",
+      lines: [
+        ["A", "Hi Mili! I only have five minutes, but I have to tell you something."],
+        ["B", "Of course! What's happening?"],
+        ["A", "<b>My company has sent me</b> to a conference in Berlin."],
+        ["B", "<b>Really? How exciting!</b> Have you ever been to Germany?"],
+        ["A", "Never. It's my first trip to Europe."],
+        ["B", "<b>I'm so jealous!</b> How long are you staying?"],
+        ["A", "Ten days. I'm going to stay a week extra as a holiday."],
+        ["B", "<b>Good for you!</b> Take a thousand photos!"],
+        ["A", "I will. And I'll bring you something from there."],
+        ["B", "You're the best! Have a wonderful trip."],
+        ["A", "Thank you! I'll call you when I'm back. Bye!"]
+      ] },
+
+    { id: 28, title: "He has learnt a new programming language", tone: "good",
+      focus: "<strong>I've learnt / I've been studying…</strong> · Reactions: That's interesting! / Was it hard? / Well done!",
+      lines: [
+        ["A", "Mili! Long time no see! How are things?"],
+        ["B", "Really good! You're always studying something. What is it now?"],
+        ["A", "You know me too well. <b>I've learnt</b> a new language, Go."],
+        ["B", "<b>Really? Was it difficult?</b>"],
+        ["A", "Very, at the beginning. <b>I've been studying</b> it at weekends since January."],
+        ["B", "<b>That's interesting!</b> Why did you choose that one?"],
+        ["A", "Because the best-paid jobs ask for it."],
+        ["B", "<b>Very clever! Well done.</b> Has it worked?"],
+        ["A", "It has. I've already had two interviews this month."],
+        ["B", "Good luck with them! Sorry, I have to go."],
+        ["A", "Thanks! Let's meet when I have news. Take care!"]
+      ] },
+
+    { id: 29, title: "Getting scammed on a crypto exchange", tone: "setback",
+      focus: "Bad news · <strong>I've lost / They've stolen…</strong> · Reactions: Oh no! / That's awful! / What a nightmare!",
+      lines: [
+        ["A", "Hi Mili. Sorry, I've had a horrible week."],
+        ["B", "Oh dear. What's happened?"],
+        ["A", "<b>I've lost</b> money on an exchange. They closed it and disappeared."],
+        ["B", "<b>Oh no! That's awful!</b> How much have you lost?"],
+        ["A", "Two months of savings. It could have been worse."],
+        ["B", "<b>What a nightmare! I'm so sorry.</b> Can you report it?"],
+        ["A", "I've reported it, but I don't think I'll see that money again."],
+        ["B", "<b>That's a real pity.</b> What are you going to do now?"],
+        ["A", "Keep everything in my own wallet. Never again."],
+        ["B", "Very wise. Listen, I have to run, but call me if you need anything."],
+        ["A", "Thank you, Mili. That means a lot. See you soon!"]
+      ] },
+
+    { id: 30, title: "His first employee", tone: "surprise",
+      focus: "<strong>I've hired…</strong> · <em>What's it like being a boss?</em> · Reactions: You're the boss now! / Congratulations!",
+      lines: [
+        ["A", "Hello Mili! I have to tell you something. I feel like an adult!"],
+        ["B", "Ha! Why? What have you done?"],
+        ["A", "<b>I've hired</b> my first employee. He's a junior developer."],
+        ["B", "<b>No way! You're a boss now!</b> Congratulations!"],
+        ["A", "Thanks! <b>He's been working</b> with me for three weeks."],
+        ["B", "<b>What's it like?</b> Is it strange to give orders?"],
+        ["A", "Very strange. And I feel responsible for his salary."],
+        ["B", "<b>I know that feeling!</b> But it means you're growing."],
+        ["A", "That's true. We're both bosses now!"],
+        ["B", "We are! Let's have a bosses' dinner on Friday."],
+        ["A", "Ha! Perfect. I have to run — see you on Friday!"]
+      ] },
+
+    { id: 31, title: "Passing a difficult certification", tone: "good",
+      focus: "<strong>I've passed…</strong> · Past Simple for the exam · Reactions: Congratulations! / At last! / You must be relieved!",
+      lines: [
+        ["A", "Hi Mili! You're the first person I want to tell!"],
+        ["B", "Now I'm curious! What is it?"],
+        ["A", "<b>I've passed</b> the cloud certification exam!"],
+        ["B", "<b>At last! Congratulations!</b> You've been studying for months."],
+        ["A", "Six months, and I failed the first time."],
+        ["B", "<b>But you did it!</b> How difficult was it?"],
+        ["A", "Brutal. Sixty-five questions in two hours."],
+        ["B", "<b>You must be so relieved!</b> Will you earn more now?"],
+        ["A", "About thirty per cent more. It was worth the pain."],
+        ["B", "Definitely! Right, I'm late — I have to go."],
+        ["A", "Go on. Let's celebrate at the weekend. Bye!"]
+      ] },
+
+    { id: 32, title: "Working from a different country every month", tone: "surprise",
+      focus: "<strong>I've become a digital nomad</strong> · Present Perfect + <em>ever</em> · Reactions: You're kidding! / That's the dream! / Aren't you lonely?",
+      lines: [
+        ["A", "Mili! I'm only in town for a few days."],
+        ["B", "What? Where do you live now?"],
+        ["A", "Everywhere! <b>I've become</b> a digital nomad."],
+        ["B", "<b>You're kidding! That's the dream!</b> Where have you been?"],
+        ["A", "<b>I've been</b> to Chile, Colombia and Mexico this year."],
+        ["B", "<b>Wow! I don't believe it!</b> Aren't you lonely sometimes?"],
+        ["A", "A bit, yes. I miss my friends and my family."],
+        ["B", "<b>I can imagine.</b> But what an experience!"],
+        ["A", "It really is. Next stop, Portugal."],
+        ["B", "Amazing. Send me photos from there!"],
+        ["A", "Every day, I promise. Take care, Mili. Bye!"]
+      ] },
+
+    { id: 33, title: "A big project was cancelled", tone: "setback",
+      focus: "<strong>has been cancelled</strong> (passive) · Reactions: That's a shame! / After all that work! / What will you do?",
+      lines: [
+        ["A", "Hi Mili. I need to tell someone about my week."],
+        ["B", "I'm here. What's going on?"],
+        ["A", "<b>The project has been cancelled.</b> Six months of work for nothing."],
+        ["B", "<b>Oh no! What a shame!</b> Why did they cancel it?"],
+        ["A", "The client ran out of money. It's not our fault."],
+        ["B", "<b>That's terrible! After all that work!</b> Will they pay you?"],
+        ["A", "Half of it. But <b>I've learnt</b> a lot, at least."],
+        ["B", "<b>That's the spirit.</b> And you'll find something better."],
+        ["A", "I hope so. Thanks for listening."],
+        ["B", "Any time. I have to go now, but call me tonight if you want."],
+        ["A", "I might do that. Thanks. See you soon!"]
+      ] },
+
+    { id: 34, title: "Selling an online course", tone: "good",
+      focus: "<strong>I've sold / I've been recording…</strong> · Reactions: Seriously? / That's brilliant! / How many?",
+      lines: [
+        ["A", "Hi Mili! Guess what I've been doing."],
+        ["B", "I have no idea. Something crazy, I'm sure."],
+        ["A", "<b>I've recorded</b> an online course, and people are buying it."],
+        ["B", "<b>Seriously? How many have you sold?</b>"],
+        ["A", "Two hundred and thirty in the first month."],
+        ["B", "<b>That's brilliant!</b> What's the course about?"],
+        ["A", "How to build your first website in thirty days."],
+        ["B", "<b>Good for you!</b> Do you earn money while you sleep now?"],
+        ["A", "Something like that. It's a strange feeling!"],
+        ["B", "A wonderful one! Sorry, I must run."],
+        ["A", "Me too. Let's have a coffee on Sunday. Bye!"]
+      ] },
+
+    { id: 35, title: "Refusing a very good job offer", tone: "surprise",
+      focus: "<strong>I've turned down…</strong> · <em>Why on earth…?</em> · Reactions: You're joking! / Are you crazy? / I don't understand!",
+      lines: [
+        ["A", "Mili! Sit down. You're going to say I'm crazy."],
+        ["B", "Now you're worrying me. What have you done?"],
+        ["A", "<b>I've turned down</b> a job that pays double my salary."],
+        ["B", "<b>You're joking! Are you crazy?</b> Why?"],
+        ["A", "Because I would have to work in an office, five days a week."],
+        ["B", "<b>I don't believe it!</b> Do you not regret it?"],
+        ["A", "Not at all. Time is worth more than money to me now."],
+        ["B", "<b>You know what? Good for you.</b> That's brave."],
+        ["A", "Thanks. I knew you would understand."],
+        ["B", "Always. Oh, I'm late — I have to go."],
+        ["A", "Go, go. Let's talk properly this weekend. Take care!"]
+      ] },
+
+    { id: 36, title: "A holiday paid for by his investments", tone: "good",
+      focus: "<strong>I've booked…</strong> · future plans · Reactions: How fantastic! / I'm so jealous! / Take me with you!",
+      lines: [
+        ["A", "Hello Mili! I've got a surprise."],
+        ["B", "Go on! I love surprises."],
+        ["A", "<b>I've booked</b> a trip to Japan, and my investments have paid for it."],
+        ["B", "<b>What? How fantastic!</b> When are you going?"],
+        ["A", "In November, for three weeks."],
+        ["B", "<b>I'm so jealous! Take me with you!</b>"],
+        ["A", "Come, then! I've been saving for this since last year."],
+        ["B", "<b>Don't tempt me!</b> I have a collection to finish."],
+        ["A", "Next year, then. It's a promise."],
+        ["B", "I'll remember that! Right, I must run."],
+        ["A", "See you before I leave. Bye, Mili!"]
+      ] },
+
+    { id: 37, title: "Back to university for a master's", tone: "good",
+      focus: "<strong>I've decided to…</strong> · <em>How are you going to manage?</em> · Reactions: Really? / That's a big commitment!",
+      lines: [
+        ["A", "Mili! It's so good to see you!"],
+        ["B", "You too! What's new? Anything exciting?"],
+        ["A", "<b>I've decided to</b> go back to university. I'm doing a master's."],
+        ["B", "<b>Really? That's a big commitment!</b> In what?"],
+        ["A", "Data science. <b>I've already started</b> the first module."],
+        ["B", "<b>How are you going to manage</b> with work and trading?"],
+        ["A", "With no social life, I'm afraid!"],
+        ["B", "<b>Poor you! But good for you.</b> It'll be worth it."],
+        ["A", "I think so too. Two years and it's done."],
+        ["B", "Time will fly, you'll see. Listen, I have to go."],
+        ["A", "Me too. Let's have lunch next week. See you!"]
+      ] },
+
+    { id: 38, title: "He has built an app for his family business", tone: "good",
+      focus: "<strong>I've made / it has saved…</strong> · Reactions: That's so useful! / How clever! / Tell me more!",
+      lines: [
+        ["A", "Hi Mili! How are you? It feels like a year!"],
+        ["B", "Almost! What have you been working on?"],
+        ["A", "<b>I've made</b> an app for my parents' shop."],
+        ["B", "<b>Really? How clever!</b> What does it do?"],
+        ["A", "It controls the stock. Before, they wrote everything in a notebook."],
+        ["B", "<b>That's so useful!</b> Has it helped them?"],
+        ["A", "A lot. <b>They've saved</b> hours every week."],
+        ["B", "<b>Well done!</b> Could you make one for my shop?"],
+        ["A", "Of course. Tell me exactly what you need."],
+        ["B", "I'll send you a message tonight. I'm late, sorry!"],
+        ["A", "No problem. Speak soon. Bye!"]
+      ] },
+
+    { id: 39, title: "A viral post and a hundred messages", tone: "surprise",
+      focus: "<strong>has gone viral</strong> · Reactions: No way! / That's mad! / What did you write?",
+      lines: [
+        ["A", "Hi Mili! My phone hasn't stopped all week!"],
+        ["B", "Why? What have you done now?"],
+        ["A", "<b>A post of mine has gone viral.</b> Two hundred thousand people have read it."],
+        ["B", "<b>No way! That's mad!</b> What did you write about?"],
+        ["A", "About the mistakes I made in my first year as a developer."],
+        ["B", "<b>Really?</b> And what's happened since then?"],
+        ["A", "<b>I've received</b> messages from companies in three countries."],
+        ["B", "<b>That's incredible! Good for you!</b>"],
+        ["A", "It's exciting, but I can't sleep now!"],
+        ["B", "Enjoy it! Sorry, I have to run to the workshop."],
+        ["A", "Go on. Let's have a coffee when things calm down. Take care!"]
+      ] },
+    { id: 40, title: "He has moved in with his girlfriend", tone: "good",
+      focus: "Personal news · <strong>We've moved in together</strong> · Reactions: How lovely! / About time! / Congratulations!",
+      lines: [
+        ["A", "Mili! I've got personal news for once, not work news."],
+        ["B", "Oh! Now I'm really curious."],
+        ["A", "<b>We've moved in</b> together. We got the keys last week."],
+        ["B", "<b>How lovely! About time!</b> Where's the flat?"],
+        ["A", "In the centre, near her office."],
+        ["B", "<b>That's wonderful news.</b> How is it, living together?"],
+        ["A", "Great, except she says I work too much."],
+        ["B", "<b>She's right, you know!</b>"],
+        ["A", "I know, I know. I'm trying to change."],
+        ["B", "Good! Listen, I must go, but bring her on Saturday."],
+        ["A", "We'll be there. See you then. Bye!"]
+      ] },
+
+    { id: 41, title: "Cutting his working hours to trade", tone: "surprise",
+      focus: "<strong>I've reduced…</strong> · <em>Isn't that risky?</em> · Reactions: Are you sure? / That's a big risk! / Brave!",
+      lines: [
+        ["A", "Mili! Have you got a second? I've made a big decision."],
+        ["B", "Of course. Tell me."],
+        ["A", "<b>I've reduced</b> my hours at work to trade in the mornings."],
+        ["B", "<b>Really? Isn't that risky?</b>"],
+        ["A", "A little, but <b>I've been profitable</b> for eight months now."],
+        ["B", "<b>Wow, that's a big step!</b> Are you sure about this?"],
+        ["A", "I've thought about it for a year. It's the right moment."],
+        ["B", "<b>Then good for you.</b> I admire your courage."],
+        ["A", "Thanks. Ask me again in six months!"],
+        ["B", "I will, don't worry! Right, I have to run."],
+        ["A", "Me too. Let's have dinner soon. Take care!"]
+      ] },
+
+    { id: 42, title: "His code is used by a bank", tone: "surprise",
+      focus: "<strong>is being used / they've chosen…</strong> · Reactions: You're joking! / That's huge! / How did it happen?",
+      lines: [
+        ["A", "Hello Mili! Something unbelievable has happened."],
+        ["B", "Unbelievable? Now you have to tell me!"],
+        ["A", "A bank <b>has chosen</b> my tool for their developers."],
+        ["B", "<b>You're joking! A bank? That's huge!</b>"],
+        ["A", "I know! They found it and wrote to me two weeks ago."],
+        ["B", "<b>How did that happen?</b> Are they paying you?"],
+        ["A", "Yes, a licence every year. It's my first serious income from it."],
+        ["B", "<b>I don't believe it! Congratulations!</b>"],
+        ["A", "Neither do I, honestly. I read the email three times!"],
+        ["B", "Ha! I would too. Sorry, I'm late — I have to go."],
+        ["A", "Go, go. Let's celebrate this weekend. Bye!"]
+      ] },
+
+    { id: 43, title: "Mentoring young developers", tone: "good",
+      focus: "<strong>I've been mentoring…</strong> · Reactions: That's so kind! / Really? / How rewarding!",
+      lines: [
+        ["A", "Hi Mili! Hi! How's everything going?"],
+        ["B", "Very well! What about you? Still working non-stop?"],
+        ["A", "Yes, but <b>I've started</b> mentoring young developers for free."],
+        ["B", "<b>Really? That's so kind of you!</b>"],
+        ["A", "<b>I've been helping</b> four students since April."],
+        ["B", "<b>How rewarding!</b> Have any of them found a job?"],
+        ["A", "Two of them, yes. One cried when she told me."],
+        ["B", "<b>Oh, that's beautiful!</b> You should be very proud."],
+        ["A", "I am. It's better than any salary."],
+        ["B", "That's beautiful. Oh, I have to run to a meeting."],
+        ["A", "Of course. Let's catch up on Sunday. See you!"]
+      ] },
+
+    { id: 44, title: "A robbery — his laptop is gone", tone: "setback",
+      focus: "<strong>They've stolen…</strong> · Reactions: Oh no! / How awful! / Did you have a backup?",
+      lines: [
+        ["A", "Mili! You won't believe the week I've had."],
+        ["B", "What's happened? You look terrible."],
+        ["A", "<b>Someone has stolen</b> my laptop from the café."],
+        ["B", "<b>Oh no! How awful!</b> Did you have a backup?"],
+        ["A", "Luckily, yes. Everything was in the cloud."],
+        ["B", "<b>That's a relief!</b> But the computer was expensive, wasn't it?"],
+        ["A", "Very. I'll have to buy another one this week."],
+        ["B", "<b>What a shame.</b> At least you haven't lost your work."],
+        ["A", "Exactly. It could have been much worse."],
+        ["B", "That's the right attitude. I have to go, but call me later."],
+        ["A", "I will. Thanks for listening. Take care!"]
+      ] },
+
+    { id: 45, title: "He has been offered shares in the startup", tone: "surprise",
+      focus: "<strong>I've been offered…</strong> (passive) · Reactions: Seriously? / That's a great opportunity! / Will you accept?",
+      lines: [
+        ["A", "Hi Mili! Have you got time for a coffee? I need advice."],
+        ["B", "Always. What's the matter?"],
+        ["A", "<b>I've been offered</b> shares in the startup instead of a pay rise."],
+        ["B", "<b>Seriously? That's a great opportunity!</b> Or is it?"],
+        ["A", "That's the question. If the company grows, I'll be rich."],
+        ["B", "<b>And if it doesn't?</b>"],
+        ["A", "Then I've worked a year for less money."],
+        ["B", "<b>What a difficult decision!</b> What does your heart say?"],
+        ["A", "Say yes. I believe in what we're building."],
+        ["B", "Then you have your answer. Sorry, I must run."],
+        ["A", "Thanks, Mili. Let's have that coffee on Friday. Bye!"]
+      ] },
+
+    { id: 46, title: "Learning English to work abroad", tone: "good",
+      focus: "<strong>I've been taking classes…</strong> · <em>How's it going?</em> · Reactions: Good for you! / It's paying off!",
+      lines: [
+        ["A", "Mili! Hi! Sorry — hello! I'm practising my English."],
+        ["B", "Ha! Your English sounds much better than before."],
+        ["A", "Thanks! <b>I've been taking</b> classes since February."],
+        ["B", "<b>Really? Good for you!</b> Why did you start?"],
+        ["A", "Because all my clients are foreign now."],
+        ["B", "<b>That makes sense.</b> Is it difficult?"],
+        ["A", "Speaking is. Writing code is much easier!"],
+        ["B", "<b>Well, it's clearly paying off.</b> I can hear the difference."],
+        ["A", "Thank you! Let's speak English at lunch, then."],
+        ["B", "Oh no! All right, but only for ten minutes!"],
+        ["A", "Deal. See you at one o'clock. Bye!"]
+      ] },
+
+    { id: 47, title: "A dream client: a football club", tone: "surprise",
+      focus: "<strong>I'm working for…</strong> · <em>How on earth…?</em> · Reactions: What? / No way! / You lucky thing!",
+      lines: [
+        ["A", "Hello Mili! You're not going to believe who my new client is."],
+        ["B", "Tell me! Someone famous?"],
+        ["A", "<b>I've started</b> working for a football club."],
+        ["B", "<b>What? No way!</b> How on earth did that happen?"],
+        ["A", "A friend recommended me. They need an app for their fans."],
+        ["B", "<b>You lucky thing!</b> Have you met the players?"],
+        ["A", "Only two, at the offices. I couldn't speak!"],
+        ["B", "<b>That's amazing! I'm so jealous!</b>"],
+        ["A", "I'll try to get you a ticket for a match."],
+        ["B", "You'd better! Right, I have to run."],
+        ["A", "Go on. I'll call you next week. Take care!"]
+      ] },
+
+    { id: 48, title: "He has paid off all his debts", tone: "good",
+      focus: "<strong>I've paid off…</strong> · <em>How does it feel?</em> · Reactions: That's a huge relief! / Well done!",
+      lines: [
+        ["A", "Mili! Today is a very special day for me."],
+        ["B", "Why? What are you celebrating?"],
+        ["A", "<b>I've paid off</b> all my debts. I don't owe anything to anyone."],
+        ["B", "<b>Wow! That's a huge relief!</b> How long has it taken you?"],
+        ["A", "Three years. I've been paying every month without fail."],
+        ["B", "<b>Well done, seriously.</b> How does it feel?"],
+        ["A", "Like I can breathe again."],
+        ["B", "<b>I'm really happy for you.</b> Now you can save."],
+        ["A", "That's the plan. And a small holiday, of course."],
+        ["B", "You deserve one! Sorry, I'm late — I must go."],
+        ["A", "Me too. Let's celebrate on Saturday. Bye!"]
+      ] },
+
+    { id: 49, title: "A book about his trading mistakes", tone: "good",
+      focus: "<strong>I've written / I've been writing…</strong> · Reactions: A book? / That's fantastic! / When can I read it?",
+      lines: [
+        ["A", "Hi Mili! You always ask me what I do at weekends. Now I can tell you."],
+        ["B", "Go on — what have you been hiding?"],
+        ["A", "<b>I've written</b> a book about my mistakes in trading."],
+        ["B", "<b>A book? I don't believe it!</b> How long is it?"],
+        ["A", "A hundred and twenty pages. <b>I've been writing</b> it for a year."],
+        ["B", "<b>That's fantastic! When can I read it?</b>"],
+        ["A", "It comes out next month. I'll give you the first copy."],
+        ["B", "<b>I'd love that. Congratulations!</b>"],
+        ["A", "Thanks. I'm nervous, but very proud."],
+        ["B", "You should be! Listen, I have to go, but save me a copy."],
+        ["A", "The first one is yours. See you soon!"]
+      ] },
+
+    { id: 50, title: "Financial independence in ten years", tone: "surprise",
+      focus: "<strong>I've calculated / I've been saving…</strong> · future plans · Reactions: Is that possible? / That's ambitious!",
+      lines: [
+        ["A", "Hello Mili! Do you want to hear my crazy plan?"],
+        ["B", "Of course. Your crazy plans usually work!"],
+        ["A", "<b>I've calculated</b> that I can stop working in ten years."],
+        ["B", "<b>What? Is that really possible?</b>"],
+        ["A", "If I save half of my salary and invest it, yes."],
+        ["B", "<b>That's very ambitious!</b> And what will you do then?"],
+        ["A", "Teach, travel, and only work on projects I love."],
+        ["B", "<b>That sounds like a dream. Good for you!</b>"],
+        ["A", "Start saving and we'll retire at the same time!"],
+        ["B", "Deal! Right, I really have to run."],
+        ["A", "Me too. Let's talk about it on Sunday. Bye, Mili!"]
+      ] },
+
+  ];
+
+  // Deck 2: A = Mili (news about her clothing brand). B = Thomy (reacts).
+  const MILI_NEWS = [
+    { id: 1, title: "She has opened her first shop", tone: "good",
+      focus: "<strong>I've opened…</strong> · <em>How long have you been…?</em> · Reactions: I don't believe it! / Congratulations! / That's a dream come true!",
+      lines: [
+        ["A", "Thomy! Is that you? I haven't seen you for months!"],
+        ["B", "Mili! How are you? You look so happy!"],
+        ["A", "I am! <b>I've opened</b> my first shop!"],
+        ["B", "<b>I don't believe it! Congratulations!</b> Where is it?"],
+        ["A", "In the centre, next to the square. We opened three weeks ago."],
+        ["B", "<b>That's a dream come true!</b> How's it going?"],
+        ["A", "Better than I expected. <b>We've sold</b> almost all the winter collection."],
+        ["B", "<b>Wow! Good for you!</b> You've worked so hard for this."],
+        ["A", "Come and visit me! I'll give you a coffee."],
+        ["B", "I'll come on Saturday, I promise. Sorry, I have to run now."],
+        ["A", "No problem. See you on Saturday. Take care!"]
+      ] },
+
+    { id: 2, title: "An influencer wore her dress", tone: "surprise",
+      focus: "<strong>has worn / has posted…</strong> · results · Reactions: You're kidding! / Are you serious? / That's amazing!",
+      lines: [
+        ["A", "Hi Thomy! You won't believe what has happened to me!"],
+        ["B", "Hi Mili! Tell me, I love your news."],
+        ["A", "<b>A famous influencer has worn</b> one of my dresses on Instagram."],
+        ["B", "<b>You're kidding! Are you serious?</b> Which one?"],
+        ["A", "The red one, from the summer collection. She has two million followers."],
+        ["B", "<b>Two million? That's incredible!</b> What has happened since then?"],
+        ["A", "<b>I've received</b> three hundred orders in two days."],
+        ["B", "<b>Wow! Congratulations!</b> Can you make them all?"],
+        ["A", "I don't know! I'm terrified and happy at the same time."],
+        ["B", "You'll manage, you always do. Listen, I have to go."],
+        ["A", "Of course. Let's have a coffee this week. Bye!"]
+      ] },
+
+    { id: 3, title: "She has quit her job for the brand", tone: "surprise",
+      focus: "<strong>I've left my job…</strong> · <em>Wasn't it scary?</em> · Reactions: Are you serious? / That's brave! / Good for you!",
+      lines: [
+        ["A", "Hello Thomy! Long time no see! I've got big news."],
+        ["B", "Big news? Go on, I'm listening."],
+        ["A", "<b>I've left</b> my job. I work only on my brand now."],
+        ["B", "<b>Are you serious? Wasn't it scary?</b>"],
+        ["A", "Terrifying! But the brand <b>has been growing</b> every month."],
+        ["B", "<b>Good for you! That's brave.</b> When did you decide?"],
+        ["A", "In March, when I couldn't sleep because I had too many orders."],
+        ["B", "<b>Well, that's a good problem to have!</b>"],
+        ["A", "It is. And now I'm doing what I love every day."],
+        ["B", "That's all that matters. Sorry, I'm late — I must run."],
+        ["A", "Go, go! Let's have dinner on Friday. See you!"]
+      ] },
+
+    { id: 4, title: "Her first collection sold out", tone: "good",
+      focus: "<strong>We've sold out…</strong> · Past Simple for details · Reactions: Really? / How fantastic! / In how long?",
+      lines: [
+        ["A", "Hi Thomy! Hi! How are you? It's been ages!"],
+        ["B", "Mili! I'm fine. And you? How's the brand?"],
+        ["A", "<b>We've sold out</b> the whole collection!"],
+        ["B", "<b>Really? How fantastic!</b> How long did it take?"],
+        ["A", "Nine days. We had two hundred pieces."],
+        ["B", "<b>That's amazing!</b> What are you going to do now?"],
+        ["A", "<b>I've already ordered</b> more fabric. The second batch arrives on Friday."],
+        ["B", "<b>Well done, Mili. You deserve it.</b>"],
+        ["A", "Thank you! I still can't believe it."],
+        ["B", "Believe it! Right, I have to get back to work."],
+        ["A", "Me too. Let's celebrate at the weekend. Bye!"]
+      ] },
+
+    { id: 5, title: "Ten thousand followers", tone: "good",
+      focus: "<strong>We've reached…</strong> · <em>How have you done it?</em> · Reactions: Wow! / That's a lot! / How did you do it?",
+      lines: [
+        ["A", "Thomy! Guess how many followers my brand has now."],
+        ["B", "I have no idea. Two thousand?"],
+        ["A", "<b>We've reached</b> ten thousand!"],
+        ["B", "<b>Ten thousand? Wow! How did you do it?</b>"],
+        ["A", "<b>I've been posting</b> a video every day since January."],
+        ["B", "<b>Every day? That's a lot of work!</b>"],
+        ["A", "It is, but the sales have doubled."],
+        ["B", "<b>That's brilliant! Good for you.</b>"],
+        ["A", "Thanks! Now I need someone to help me with the website."],
+        ["B", "That's my job! Send me a message and we'll fix it."],
+        ["A", "Perfect. I'll write to you tonight. Take care!"]
+      ] },
+
+    { id: 6, title: "She has hired her first seamstress", tone: "good",
+      focus: "<strong>I've hired…</strong> · <em>What's it like being a boss?</em> · Reactions: Congratulations! / You're a boss now!",
+      lines: [
+        ["A", "Hi Thomy! I have news! I'm not alone any more."],
+        ["B", "What do you mean? Are you getting married?"],
+        ["A", "No! <b>I've hired</b> my first seamstress!"],
+        ["B", "<b>Oh! Congratulations! You're a real boss now.</b>"],
+        ["A", "<b>She's been working</b> with me for a month. She's wonderful."],
+        ["B", "<b>That's great news.</b> Is it strange to be the boss?"],
+        ["A", "Very strange. I'm responsible for her salary now."],
+        ["B", "<b>I know the feeling.</b> But you're growing, that's what matters."],
+        ["A", "You're right. Next year, maybe two more people."],
+        ["B", "Look at you, growing! Sorry, I have to run."],
+        ["A", "Me too. Let's have lunch next week. Bye!"]
+      ] },
+
+    { id: 7, title: "The online shop is finally live", tone: "good",
+      focus: "<strong>I've launched…</strong> · <em>Have you sold anything yet?</em> · Reactions: At last! / Really? / Send me the link!",
+      lines: [
+        ["A", "Hello Thomy! You always asked me about this. <b>I've done it!</b>"],
+        ["B", "Done what? Don't keep me waiting!"],
+        ["A", "<b>I've launched</b> my online shop. It went live on Monday."],
+        ["B", "<b>At last! Congratulations!</b> Have you sold anything <b>yet</b>?"],
+        ["A", "Forty pieces already, and one order from Uruguay!"],
+        ["B", "<b>Really? That's fantastic!</b> Who built the website?"],
+        ["A", "A friend of my sister. It's simple, but it works."],
+        ["B", "<b>Well done.</b> Send me the link, I want to buy something for my mum."],
+        ["A", "Of course! I'll give you a discount."],
+        ["B", "Even better! Listen, I'm late, I have to go."],
+        ["A", "Go on. Speak soon. Take care!"]
+      ] },
+
+    { id: 8, title: "A shipment of fabric was lost", tone: "setback",
+      focus: "Bad news · <strong>has been lost / hasn't arrived</strong> · Reactions: Oh no! / That's terrible! / What will you do?",
+      lines: [
+        ["A", "Thomy! Sorry, I'm a disaster today."],
+        ["B", "What's wrong? You look really stressed."],
+        ["A", "<b>My fabric hasn't arrived.</b> The shipment has been lost."],
+        ["B", "<b>Oh no! That's terrible!</b> When was it supposed to arrive?"],
+        ["A", "Two weeks ago. I have thirty orders waiting."],
+        ["B", "<b>What a nightmare! What are you going to do?</b>"],
+        ["A", "<b>I've found</b> another supplier, but it's more expensive."],
+        ["B", "<b>That's a pity.</b> At least you can finish the orders."],
+        ["A", "Exactly. I've learnt never to trust one supplier."],
+        ["B", "A hard lesson. Call me if you need anything, all right?"],
+        ["A", "I will. Thanks for listening. See you soon!"]
+      ] },
+
+    { id: 9, title: "Her clothes are in a magazine", tone: "surprise",
+      focus: "<strong>has been published / they've written…</strong> · Reactions: No way! / That's incredible! / Show me!",
+      lines: [
+        ["A", "Hi Thomy! Look at this! Look at page twelve!"],
+        ["B", "A magazine? Wait… is that your brand?"],
+        ["A", "It is! <b>They've published</b> an article about me!"],
+        ["B", "<b>No way! That's incredible!</b> How did they find you?"],
+        ["A", "A journalist came to the shop and loved the clothes."],
+        ["B", "<b>I don't believe it! Congratulations!</b> What do they say?"],
+        ["A", "That we're one of the brands to watch this year."],
+        ["B", "<b>Wow! You must be so proud!</b>"],
+        ["A", "I've bought ten copies! One is for you."],
+        ["B", "I'll frame it! Right, I have to run to a meeting."],
+        ["A", "Go, go. Let's celebrate on Friday. Bye!"]
+      ] },
+
+    { id: 10, title: "A pop-up shop in the shopping centre", tone: "good",
+      focus: "<strong>I've been offered…</strong> · future with <em>going to</em> · Reactions: Really? / What an opportunity!",
+      lines: [
+        ["A", "Hi Thomy! It's so good to see you. I've got news."],
+        ["B", "Good news, I hope. Tell me."],
+        ["A", "<b>I've been offered</b> a space in the shopping centre for a month."],
+        ["B", "<b>Really? What an opportunity!</b> Is it expensive?"],
+        ["A", "It is, but the traffic is enormous."],
+        ["B", "<b>That sounds like a good bet.</b> When are you starting?"],
+        ["A", "<b>I'm opening</b> on the first of August."],
+        ["B", "<b>How exciting! Good luck!</b> I'll come on the first day."],
+        ["A", "Please do! I'll need friendly faces."],
+        ["B", "I'll be the first in the queue. Sorry, I must go now."],
+        ["A", "See you on the first, then. Take care!"]
+      ] },
+
+    { id: 11, title: "She has won a young entrepreneur award", tone: "surprise",
+      focus: "<strong>I've won…</strong> · Past Simple details · Reactions: You're kidding! / Congratulations! / That's fantastic!",
+      lines: [
+        ["A", "Hello Thomy! You'll never guess what has happened."],
+        ["B", "Something good, by the look on your face!"],
+        ["A", "<b>I've won</b> a prize for young entrepreneurs!"],
+        ["B", "<b>You're kidding! Congratulations!</b> What did you win?"],
+        ["A", "Money, and six months of mentorship with a business coach."],
+        ["B", "<b>That's fantastic!</b> How many people applied?"],
+        ["A", "More than three hundred. I never thought I'd win."],
+        ["B", "<b>I'm not surprised at all. You deserve it.</b>"],
+        ["A", "Thank you! I cried when they called my name."],
+        ["B", "Of course you did! Listen, I have to run."],
+        ["A", "Me too. Let's have dinner to celebrate. Bye!"]
+      ] },
+
+    { id: 12, title: "Her sister has joined the business", tone: "good",
+      focus: "<strong>has joined / we've been working…</strong> · Reactions: How lovely! / Really? / Is it easy?",
+      lines: [
+        ["A", "Thomy! Hi! Long time no see!"],
+        ["B", "Mili! How's the brand? Still growing?"],
+        ["A", "It is! And now <b>my sister has joined</b> me."],
+        ["B", "<b>Really? How lovely!</b> What does she do?"],
+        ["A", "She takes care of the accounts. Numbers were killing me."],
+        ["B", "<b>That's a relief for you!</b> Is it easy, working with family?"],
+        ["A", "We've argued twice already!"],
+        ["B", "<b>Of course you have!</b> But you make a good team."],
+        ["A", "We do. She's much more organised than me."],
+        ["B", "That's not difficult! Sorry, I'm late."],
+        ["A", "Ha! Go on, then. See you next week!"]
+      ] },
+
+    { id: 13, title: "Selling to shops all over the country", tone: "good",
+      focus: "<strong>We've started selling…</strong> · numbers · Reactions: That's a big step! / How many shops?",
+      lines: [
+        ["A", "Thomy! Hello! How have you been?"],
+        ["B", "Great! And you? Are you still only selling online?"],
+        ["A", "Not any more. <b>We've started selling</b> to other shops."],
+        ["B", "<b>Really? That's a big step!</b> How many shops?"],
+        ["A", "Eight, in four different provinces."],
+        ["B", "<b>Wow, that's fantastic!</b> How did you find them?"],
+        ["A", "<b>I've been going</b> to trade fairs since last summer."],
+        ["B", "<b>Good for you!</b> All that travelling has paid off."],
+        ["A", "It has. Next year I want to reach twenty shops."],
+        ["B", "You will, I'm sure. Right, I have to go."],
+        ["A", "Me too. Let's have a coffee on Sunday. Bye!"]
+      ] },
+    { id: 14, title: "Her own workshop at last", tone: "good",
+      focus: "<strong>I've rented…</strong> · <em>used to</em> for contrast · Reactions: At last! / That's wonderful! / How big is it?",
+      lines: [
+        ["A", "Hi Thomy! Come and see my new place!"],
+        ["B", "New place? Have you moved house?"],
+        ["A", "No! <b>I've rented</b> a workshop. I don't work in my bedroom any more!"],
+        ["B", "<b>At last! That's wonderful!</b> How big is it?"],
+        ["A", "Fifty square metres. I <b>used to</b> keep the fabric under my bed!"],
+        ["B", "<b>I remember!</b> Your mother wasn't very happy about it."],
+        ["A", "Not at all! Now she can have her living room back."],
+        ["B", "<b>Congratulations, seriously.</b> It's a real business now."],
+        ["A", "It is. Come on Saturday and I'll show you everything."],
+        ["B", "I'd love to. What time?"],
+        ["A", "Eleven o'clock. I have to run now — see you on Saturday!"]
+      ] },
+
+    { id: 15, title: "A sustainable line made from recycled fabric", tone: "good",
+      focus: "<strong>I've been working on…</strong> · <em>How does it work?</em> · Reactions: That's interesting! / Really? / What a great idea!",
+      lines: [
+        ["A", "Thomy! Hi! How's everything?"],
+        ["B", "Very good! What's new with the brand?"],
+        ["A", "<b>I've been working on</b> a sustainable collection."],
+        ["B", "<b>Really? What a great idea!</b> How does it work?"],
+        ["A", "We use fabric that other factories throw away."],
+        ["B", "<b>That's brilliant!</b> Is it more expensive to produce?"],
+        ["A", "A little, but customers love the idea."],
+        ["B", "<b>I'm not surprised. Good for you.</b> When does it launch?"],
+        ["A", "In two months. I'll show you the first pieces."],
+        ["B", "I can't wait. Listen, I have to go."],
+        ["A", "Of course. Let's speak this weekend. Take care!"]
+      ] },
+
+    { id: 16, title: "A viral video and a broken website", tone: "surprise",
+      focus: "<strong>has gone viral / has crashed</strong> · Reactions: You're joking! / What a problem! / That's mad!",
+      lines: [
+        ["A", "Hi Thomy! Help! I need a developer!"],
+        ["B", "Ha! What have you done now?"],
+        ["A", "<b>One of my videos has gone viral</b> and the website has crashed."],
+        ["B", "<b>You're joking! How many views?</b>"],
+        ["A", "Four hundred thousand in one night."],
+        ["B", "<b>That's mad! Congratulations… and I'm sorry!</b>"],
+        ["A", "Exactly! The best and the worst day of my life."],
+        ["B", "<b>Don't worry.</b> I can fix the website this afternoon."],
+        ["A", "You're a lifesaver. I'll pay you in dresses!"],
+        ["B", "My mum will love that! I'll come this afternoon."],
+        ["A", "Thank you! See you later, then. Bye!"]
+      ] },
+
+    { id: 17, title: "Her best month ever", tone: "good",
+      focus: "<strong>We've had / sales have doubled</strong> · comparatives · Reactions: Wow! / That's incredible! / How much?",
+      lines: [
+        ["A", "Hello Thomy! I've been dying to tell you this."],
+        ["B", "Go on, then! I'm listening."],
+        ["A", "<b>We've had</b> our best month ever. Sales have doubled."],
+        ["B", "<b>Doubled? Wow, that's incredible!</b> What happened?"],
+        ["A", "The winter collection. People loved the coats."],
+        ["B", "<b>That's fantastic news!</b> Have you had to work more?"],
+        ["A", "<b>I've been working</b> twelve hours a day, but I'm not complaining."],
+        ["B", "<b>You should be very proud.</b> But rest a little!"],
+        ["A", "I promise. After the collection is finished!"],
+        ["B", "That's what you always say! Sorry, I must run."],
+        ["A", "Go on. Let's have dinner next week. See you!"]
+      ] },
+
+    { id: 18, title: "Her first international order", tone: "surprise",
+      focus: "<strong>I've received…</strong> · Reactions: Really? / From where? / That's a milestone!",
+      lines: [
+        ["A", "Hi Thomy! Something has happened for the first time!"],
+        ["B", "For the first time? Now I'm curious."],
+        ["A", "<b>I've received</b> an order from Spain!"],
+        ["B", "<b>From Spain? No way! How did they find you?</b>"],
+        ["A", "Through Instagram. An Argentinian girl who lives there."],
+        ["B", "<b>That's a real milestone! Congratulations!</b>"],
+        ["A", "I know! But shipping is a nightmare and very expensive."],
+        ["B", "<b>I can imagine.</b> But it's the beginning of something big."],
+        ["A", "I hope so. Europe, here we come!"],
+        ["B", "I love your confidence! Right, I'm late."],
+        ["A", "Me too. Let's talk on Sunday. Bye!"]
+      ] },
+
+    { id: 19, title: "Prices have gone up and she has to raise hers", tone: "setback",
+      focus: "<strong>have gone up / I've had to…</strong> · Reactions: That's a shame / Oh no! / What can you do?",
+      lines: [
+        ["A", "Thomy! Sorry, I'm not in a good mood today."],
+        ["B", "What's wrong? Problems with the brand?"],
+        ["A", "<b>Fabric prices have gone up</b> forty per cent."],
+        ["B", "<b>Forty? Oh no! That's terrible.</b>"],
+        ["A", "<b>I've had to</b> raise my prices, and I'm afraid of losing customers."],
+        ["B", "<b>What a shame.</b> Have you lost any yet?"],
+        ["A", "A few, yes. But most of them have understood."],
+        ["B", "<b>That's a relief.</b> Your clothes are worth it."],
+        ["A", "Thanks. I needed to hear that today."],
+        ["B", "Any time. Call me if you want to talk, all right?"],
+        ["A", "I will. Thank you, Thomy. See you soon!"]
+      ] },
+
+    { id: 20, title: "A bank has given her a loan", tone: "good",
+      focus: "<strong>They've approved / I've asked for…</strong> · Reactions: Really? / That's a big step! / What will you do with it?",
+      lines: [
+        ["A", "Hello Thomy! The bank has said yes!"],
+        ["B", "Yes to what? What have you asked for?"],
+        ["A", "<b>They've approved</b> a loan for my business."],
+        ["B", "<b>Really? That's a big step!</b> How much?"],
+        ["A", "Enough to buy two industrial machines."],
+        ["B", "<b>That's great news!</b> Aren't you nervous about the debt?"],
+        ["A", "A little, but I've done the numbers a hundred times."],
+        ["B", "<b>Then go for it. Good for you.</b>"],
+        ["A", "Thanks. Now I have to produce three times faster!"],
+        ["B", "You'll do it. Sorry, I have to run to a meeting."],
+        ["A", "Go, go. Let's have a coffee next week. Bye!"]
+      ] },
+
+    { id: 21, title: "A wedding dress for a celebrity", tone: "surprise",
+      focus: "<strong>has asked me to…</strong> · Reactions: What? / You're kidding! / That's huge!",
+      lines: [
+        ["A", "Hi Thomy! Sit down. You have to sit down for this."],
+        ["B", "Now you're scaring me! What is it?"],
+        ["A", "<b>A TV presenter has asked me to</b> make her wedding dress."],
+        ["B", "<b>What? You're kidding! Which one?</b>"],
+        ["A", "I can't tell you! I've signed a confidentiality agreement."],
+        ["B", "<b>I don't believe it! That's huge!</b> When's the wedding?"],
+        ["A", "In November. <b>I've been designing</b> it for three weeks."],
+        ["B", "<b>Congratulations! You're going to be famous!</b>"],
+        ["A", "Or I'm going to die of stress! Probably both."],
+        ["B", "You'll be brilliant. Listen, I have to go."],
+        ["A", "Of course. Let's have dinner when it's finished. Take care!"]
+      ] },
+
+    { id: 22, title: "A second shop in another city", tone: "good",
+      focus: "<strong>We're opening…</strong> (future) · Reactions: Another one? / That's fast! / Congratulations!",
+      lines: [
+        ["A", "Hi Thomy! Do you remember my shop? Well, now there are two."],
+        ["B", "<b>Two? Already? That was fast!</b>"],
+        ["A", "<b>We've signed</b> the contract for a shop in Rosario."],
+        ["B", "<b>Congratulations!</b> When are you opening?"],
+        ["A", "In October, if everything goes well."],
+        ["B", "<b>That's fantastic.</b> Who's going to manage it?"],
+        ["A", "My cousin. She has been training with me since May."],
+        ["B", "<b>Sounds like you've thought of everything.</b>"],
+        ["A", "I hope so! I'm excited and terrified."],
+        ["B", "That's completely normal. Right, I must run."],
+        ["A", "Me too. I'll call you with the news. Bye!"]
+      ] },
+
+    { id: 23, title: "She has been robbed", tone: "setback",
+      focus: "<strong>has been broken into</strong> (passive) · Reactions: Oh no! / How awful! / Are you all right?",
+      lines: [
+        ["A", "Thomy… I've had the worst week of my life."],
+        ["B", "Mili, what's happened? Are you all right?"],
+        ["A", "<b>Someone has broken into</b> the shop. They took everything."],
+        ["B", "<b>Oh no! That's awful! Were you there?</b>"],
+        ["A", "No, thank goodness. It happened at night."],
+        ["B", "<b>What a nightmare. I'm so sorry.</b> Did you have insurance?"],
+        ["A", "Yes, luckily. But it will take months to recover."],
+        ["B", "<b>That's a real pity.</b> Tell me if I can help with anything."],
+        ["A", "Thank you. That means a lot to me."],
+        ["B", "Call me tomorrow and we'll sort out the security cameras."],
+        ["A", "I will. Thank you, Thomy. See you tomorrow!"]
+      ] },
+
+    { id: 24, title: "Her clothes are in a famous boutique", tone: "good",
+      focus: "<strong>They've accepted…</strong> · Reactions: Really? / That's a dream! / How did you convince them?",
+      lines: [
+        ["A", "Hello Thomy! Do you know that boutique in Palermo?"],
+        ["B", "The expensive one? Of course. Why?"],
+        ["A", "<b>They've accepted</b> my collection! My clothes are there!"],
+        ["B", "<b>Really? That's a dream!</b> How did you convince them?"],
+        ["A", "I sent them photos every month for a year."],
+        ["B", "<b>A whole year? You never give up!</b>"],
+        ["A", "Never! And they've already asked for more pieces."],
+        ["B", "<b>That's fantastic! Congratulations!</b>"],
+        ["A", "Thank you! Persistence works, it seems."],
+        ["B", "It always does. Sorry, I'm late — I have to go."],
+        ["A", "Go on. Let's celebrate at the weekend. Bye!"]
+      ] },
+
+    { id: 25, title: "She has started paying herself a salary", tone: "good",
+      focus: "<strong>I've been able to…</strong> · Reactions: That's a milestone! / About time! / Good for you!",
+      lines: [
+        ["A", "Hi Thomy! This month something has changed."],
+        ["B", "Something good, I hope. What is it?"],
+        ["A", "<b>I've paid myself</b> a real salary for the first time."],
+        ["B", "<b>Really? That's a milestone!</b> Congratulations!"],
+        ["A", "For two years I put every peso back into the brand."],
+        ["B", "<b>I remember. About time!</b> What are you going to do with it?"],
+        ["A", "Nothing crazy. Rent, food, and maybe a holiday."],
+        ["B", "<b>You've earned it. Good for you.</b>"],
+        ["A", "It feels amazing to say it out loud!"],
+        ["B", "And it's only the beginning. Listen, I have to run."],
+        ["A", "Me too. Let's have lunch on Friday. See you!"]
+      ] },
+    { id: 26, title: "A fashion show for her collection", tone: "surprise",
+      focus: "<strong>I've been invited to…</strong> · <em>Aren't you nervous?</em> · Reactions: A fashion show? / How glamorous! / Wow!",
+      lines: [
+        ["A", "Hi Thomy! I need a favour. Can you take photos?"],
+        ["B", "Photos of what? What's going on?"],
+        ["A", "<b>I've been invited to</b> show my collection at a fashion show!"],
+        ["B", "<b>A fashion show? Wow! How glamorous!</b>"],
+        ["A", "<b>I've been preparing</b> eighteen pieces for two months."],
+        ["B", "<b>Eighteen? Aren't you nervous?</b>"],
+        ["A", "I can't sleep! There will be journalists and buyers."],
+        ["B", "<b>You'll be brilliant. I'm so proud of you.</b>"],
+        ["A", "Thanks. So — will you come and take the photos?"],
+        ["B", "Of course I will! Just send me the date."],
+        ["A", "Tonight, I promise. I have to run now — bye!"]
+      ] },
+
+    { id: 27, title: "She has learnt to do her own accounts", tone: "good",
+      focus: "<strong>I've been learning…</strong> · <em>used to</em> · Reactions: Really? / That's very useful! / Well done!",
+      lines: [
+        ["A", "Thomy! I have something boring but important to tell you."],
+        ["B", "Boring? From you? I don't believe it!"],
+        ["A", "<b>I've learnt</b> to do the accounts of my business."],
+        ["B", "<b>Really? That's very useful!</b> Was it hard?"],
+        ["A", "Horrible at first. I <b>used to</b> hate numbers."],
+        ["B", "<b>I remember!</b> And now?"],
+        ["A", "Now I know exactly how much I earn from each dress."],
+        ["B", "<b>That's fantastic. Well done.</b> That's what makes a business survive."],
+        ["A", "Exactly. Passion isn't enough, unfortunately!"],
+        ["B", "Very true. Right, I have to get back to work."],
+        ["A", "Me too. Let's have a coffee soon. Take care!"]
+      ] },
+
+    { id: 28, title: "Two customers have complained publicly", tone: "setback",
+      focus: "<strong>have complained / I've apologised</strong> · Reactions: Oh no! / How stressful! / What did you do?",
+      lines: [
+        ["A", "Thomy, I've had a horrible day online."],
+        ["B", "Why? What has happened?"],
+        ["A", "<b>Two customers have complained</b> publicly on Instagram."],
+        ["B", "<b>Oh no! How stressful!</b> What was the problem?"],
+        ["A", "The delivery was two weeks late. It was the courier's fault."],
+        ["B", "<b>That's not fair!</b> What have you done?"],
+        ["A", "<b>I've apologised</b> and sent them the clothes for free."],
+        ["B", "<b>That's the right thing to do.</b> Have they changed their minds?"],
+        ["A", "One of them has. The other one hasn't answered."],
+        ["B", "Don't worry about it. Call me if you want to talk."],
+        ["A", "Thanks, Thomy. See you next week. Bye!"]
+      ] },
+
+    { id: 29, title: "She has been teaching sewing workshops", tone: "good",
+      focus: "<strong>I've been teaching…</strong> · Reactions: Really? / How rewarding! / Can I come?",
+      lines: [
+        ["A", "Thomy! Hello! It's been such a long time."],
+        ["B", "It has! What have you been doing apart from working?"],
+        ["A", "<b>I've been teaching</b> sewing workshops at weekends."],
+        ["B", "<b>Really? How lovely!</b> Who comes to them?"],
+        ["A", "Women who want to start their own little business."],
+        ["B", "<b>That must be so rewarding!</b> How many students have you had?"],
+        ["A", "Around forty since March. Two have already opened shops."],
+        ["B", "<b>Wow! That's fantastic. Good for you.</b>"],
+        ["A", "Thanks. It's my favourite part of the week."],
+        ["B", "I can see why. Sorry, I must run."],
+        ["A", "Me too. Let's have dinner on Saturday. See you!"]
+      ] },
+
+    { id: 30, title: "A big shop wants to buy the whole brand", tone: "surprise",
+      focus: "<strong>They've offered to buy…</strong> · Reactions: What? / You're joking! / Are you going to sell?",
+      lines: [
+        ["A", "Hello Thomy! I need your opinion. It's important."],
+        ["B", "Of course. What's the matter?"],
+        ["A", "<b>A big company has offered to buy</b> my brand."],
+        ["B", "<b>What? You're joking! How much?</b>"],
+        ["A", "Enough to buy a house. But I would have to work for them."],
+        ["B", "<b>That's a huge decision.</b> Are you going to accept?"],
+        ["A", "I don't know. I've built this from nothing."],
+        ["B", "<b>Then listen to your heart, not the money.</b>"],
+        ["A", "That's what my sister says too. Thank you."],
+        ["B", "Any time. Listen, I have to go, but call me tonight."],
+        ["A", "I will. Thanks for the advice. Bye!"]
+      ] },
+
+    { id: 31, title: "The website has tripled her sales", tone: "good",
+      focus: "<strong>have tripled / since we launched</strong> · Reactions: Three times? / That's incredible! / I told you so!",
+      lines: [
+        ["A", "Hi Thomy! Do you remember the website you told me to build?"],
+        ["B", "Of course. Have you finally done it?"],
+        ["A", "I have, and <b>my sales have tripled</b> since we launched it."],
+        ["B", "<b>Three times? That's incredible!</b> I told you so!"],
+        ["A", "You did! You were right, and I was too stubborn."],
+        ["B", "<b>Ha! I'll remember that.</b> How many orders do you get?"],
+        ["A", "Between ten and fifteen every day."],
+        ["B", "<b>Wow! Congratulations.</b> Now you need a bigger workshop!"],
+        ["A", "Don't say that! I'm already looking for one."],
+        ["B", "Ha! I knew it. Right, I have to run."],
+        ["A", "Me too. Let's have a coffee on Sunday. Take care!"]
+      ] },
+
+    { id: 32, title: "A collaboration with another designer", tone: "good",
+      focus: "<strong>We've been designing…</strong> · Reactions: Really? / That sounds exciting! / When?",
+      lines: [
+        ["A", "Thomy! Hi! I've been wanting to tell you something."],
+        ["B", "Tell me! Is it about the brand?"],
+        ["A", "Yes. <b>I've started</b> a collaboration with a designer from Chile."],
+        ["B", "<b>Really? That sounds exciting!</b> How did you meet her?"],
+        ["A", "At a trade fair last year. We've been talking ever since."],
+        ["B", "<b>How fantastic!</b> What are you making together?"],
+        ["A", "A small collection: ten pieces, two countries."],
+        ["B", "<b>What a great idea. Good for you.</b> When does it come out?"],
+        ["A", "In the spring. I'll invite you to the launch."],
+        ["B", "I'll be there. Sorry, I'm late — I must go."],
+        ["A", "Go on. Speak soon. Bye!"]
+      ] },
+
+    { id: 33, title: "She has burnt out and has asked for help", tone: "setback",
+      focus: "<strong>I've been feeling…</strong> · Reactions: Poor you! / That's not good / You need help",
+      lines: [
+        ["A", "Thomy… honestly, I'm not well."],
+        ["B", "What's the matter? You can tell me."],
+        ["A", "<b>I've been working</b> seven days a week and I can't do it any more."],
+        ["B", "<b>Oh no. Poor you.</b> That's not sustainable, Mili."],
+        ["A", "I know. <b>I've decided to</b> hire two people to help me."],
+        ["B", "<b>That's a very good decision.</b> Can you afford it?"],
+        ["A", "If I sell a little more, yes. And my health is worth more."],
+        ["B", "<b>Exactly. I'm glad you've realised.</b>"],
+        ["A", "Thanks for listening. I feel better already."],
+        ["B", "That's what friends are for. Call me at the weekend."],
+        ["A", "I will. Thank you, Thomy. See you soon!"]
+      ] },
+
+    { id: 34, title: "Her clothes are made by women in need", tone: "good",
+      focus: "<strong>We've been working with…</strong> · Reactions: That's beautiful! / How many? / What a great idea!",
+      lines: [
+        ["A", "Thomy! I want to tell you about my new project."],
+        ["B", "Please do. Your projects are always interesting."],
+        ["A", "<b>We've started working with</b> a group of women from the neighbourhood."],
+        ["B", "<b>Really? Tell me more.</b>"],
+        ["A", "We teach them to sew and then we pay them for each piece."],
+        ["B", "<b>That's beautiful, Mili.</b> How many women are there?"],
+        ["A", "Six at the moment. <b>They've been working</b> with us since May."],
+        ["B", "<b>What a great idea. You should be very proud.</b>"],
+        ["A", "I am. It's the thing I'm most proud of."],
+        ["B", "And so you should be. Listen, I have to run."],
+        ["A", "Me too. Let's have lunch next week. Bye!"]
+      ] },
+
+    { id: 35, title: "A rebrand with an English name", tone: "good",
+      focus: "<strong>We've changed…</strong> · <em>Why?</em> · Reactions: Really? / Why the change? / I like it!",
+      lines: [
+        ["A", "Hi Thomy! The brand has a new name!"],
+        ["B", "A new name? Why? The old one was nice."],
+        ["A", "<b>We've changed</b> it because we want to sell abroad."],
+        ["B", "<b>That makes sense.</b> What's it called now?"],
+        ["A", "Wildflower. Easier for foreign customers to say."],
+        ["B", "<b>I like it! It suits your clothes.</b>"],
+        ["A", "Do you think so? <b>I've been worrying</b> about it for weeks."],
+        ["B", "<b>Don't worry. It's a great choice.</b>"],
+        ["A", "Thank you! Your opinion always calms me down."],
+        ["B", "Any time. Right, I'm late for a meeting."],
+        ["A", "Go, go. Let's have a coffee on Friday. See you!"]
+      ] },
+
+    { id: 36, title: "She has bought industrial machines", tone: "good",
+      focus: "<strong>I've bought…</strong> · results · Reactions: Wow! / That's an investment! / How fast?",
+      lines: [
+        ["A", "Hello Thomy! Come to the workshop, I want to show you something."],
+        ["B", "What is it? New clothes?"],
+        ["A", "No! <b>I've bought</b> two industrial sewing machines."],
+        ["B", "<b>Wow! That's a serious investment!</b> Were they expensive?"],
+        ["A", "Very. But now we produce three times faster."],
+        ["B", "<b>Three times? That's incredible!</b>"],
+        ["A", "<b>We've already finished</b> the orders that were late."],
+        ["B", "<b>Excellent! Good for you.</b> It's paying for itself."],
+        ["A", "Exactly what my sister said. For once, we agree!"],
+        ["B", "A historic day, then! Sorry, I have to go."],
+        ["A", "Ha! Go on. See you next week. Bye!"]
+      ] },
+
+    { id: 37, title: "Her mother has become her best saleswoman", tone: "good",
+      focus: "<strong>has been selling…</strong> · Reactions: Really? / That's so funny! / How lovely!",
+      lines: [
+        ["A", "Thomy! You'll laugh when I tell you this."],
+        ["B", "I love funny news. Go on!"],
+        ["A", "<b>My mum has become</b> my best saleswoman!"],
+        ["B", "<b>Really? Your mum? How?</b>"],
+        ["A", "<b>She's been selling</b> my clothes to all her friends and neighbours."],
+        ["B", "<b>That's brilliant! How much has she sold?</b>"],
+        ["A", "More than my shop last month! I can't believe it."],
+        ["B", "<b>That's hilarious. You should pay her!</b>"],
+        ["A", "I've tried! She only wants free dresses."],
+        ["B", "Clever woman! Listen, I must run."],
+        ["A", "Me too. Let's have dinner on Saturday. Take care!"]
+      ] },
+
+    { id: 38, title: "An accessories line: bags and belts", tone: "good",
+      focus: "<strong>We've launched…</strong> · <em>How's it selling?</em> · Reactions: Really? / What a good idea! / Show me!",
+      lines: [
+        ["A", "Hi Thomy! We don't only make clothes any more."],
+        ["B", "No? What else are you making?"],
+        ["A", "<b>We've launched</b> a line of bags and belts."],
+        ["B", "<b>Really? What a good idea!</b> How's it selling?"],
+        ["A", "Better than the clothes! And they're much easier to make."],
+        ["B", "<b>That's fantastic!</b> Why didn't you do it before?"],
+        ["A", "I was afraid, honestly. But <b>I've learnt</b> to take risks."],
+        ["B", "<b>Well, it's clearly working. Good for you.</b>"],
+        ["A", "Look, this is the first bag. What do you think?"],
+        ["B", "It's beautiful! Put one aside for my mother, please."],
+        ["A", "Consider it done. I have to run now — see you soon!"]
+      ] },
+
+    { id: 39, title: "A trade fair in Buenos Aires", tone: "good",
+      focus: "<strong>I've got a stand…</strong> · future plans · Reactions: How exciting! / Really? / Are you nervous?",
+      lines: [
+        ["A", "Thomy! Next month I'm going to Buenos Aires."],
+        ["B", "For a holiday?"],
+        ["A", "No! <b>I've got</b> a stand at the biggest fashion fair in the country."],
+        ["B", "<b>Really? How exciting!</b> How much did it cost?"],
+        ["A", "A fortune. But the buyers of every big shop go there."],
+        ["B", "<b>That's a great opportunity.</b> Are you nervous?"],
+        ["A", "Very. <b>I've been preparing</b> for it for two months."],
+        ["B", "<b>You'll do brilliantly. Good luck!</b>"],
+        ["A", "Thank you. Wish me luck — I'll need it!"],
+        ["B", "You don't need luck, but good luck anyway!"],
+        ["A", "Thank you! I'll call you from Buenos Aires. Bye!"]
+      ] },
+
+    { id: 40, title: "Her first thousand orders", tone: "good",
+      focus: "<strong>We've reached…</strong> · <em>How do you feel?</em> · Reactions: A thousand? / That's a milestone! / Congratulations!",
+      lines: [
+        ["A", "Hi Thomy! We've passed a number I never dreamt of."],
+        ["B", "What number? Tell me!"],
+        ["A", "<b>We've reached</b> a thousand orders since we started."],
+        ["B", "<b>A thousand? That's a real milestone! Congratulations!</b>"],
+        ["A", "<b>I've been counting</b> them one by one, believe it or not."],
+        ["B", "<b>Of course you have!</b> How do you feel?"],
+        ["A", "Emotional. The first one was for my aunt!"],
+        ["B", "<b>That's lovely.</b> And now they come from all over the country."],
+        ["A", "Exactly. Sometimes I have to stop and enjoy it."],
+        ["B", "You should. Right, I have to get back to work."],
+        ["A", "Me too. Let's celebrate on Friday. See you!"]
+      ] },
+
+    { id: 41, title: "She has been copied by a big brand", tone: "setback",
+      focus: "<strong>have copied…</strong> · Reactions: You're joking! / That's outrageous! / Can you do anything?",
+      lines: [
+        ["A", "Thomy! Look at this jacket in this shop window."],
+        ["B", "It looks exactly like yours. Wait… have they copied you?"],
+        ["A", "<b>They've copied</b> my design. A big chain, with lots of money."],
+        ["B", "<b>You're joking! That's outrageous!</b> Can you do anything?"],
+        ["A", "<b>I've spoken to</b> a lawyer, but it's difficult and expensive."],
+        ["B", "<b>What a shame. I'm so sorry.</b>"],
+        ["A", "The funny thing is, my customers noticed and defended me online."],
+        ["B", "<b>That's wonderful, actually.</b> It means your brand matters."],
+        ["A", "That's true. I'll try to see it that way."],
+        ["B", "Good. Call me if the lawyer says anything."],
+        ["A", "I will. Thanks, Thomy. Take care!"]
+      ] },
+
+    { id: 42, title: "Shipping all over the country", tone: "good",
+      focus: "<strong>We've started shipping…</strong> · Reactions: Really? / That's a big change! / How's it going?",
+      lines: [
+        ["A", "Thomy! Now I sell to the whole country!"],
+        ["B", "<b>Really? That's a big change!</b> Since when?"],
+        ["A", "<b>We've been shipping</b> nationwide since April."],
+        ["B", "<b>How's it going?</b> Isn't the post a disaster?"],
+        ["A", "It was at first. <b>I've changed</b> to a private courier."],
+        ["B", "<b>Good thinking.</b> Where do most orders come from?"],
+        ["A", "Córdoba and Mendoza, surprisingly."],
+        ["B", "<b>That's fascinating.</b> Your brand is famous and you didn't know!"],
+        ["A", "Apparently! I want to do a pop-up shop there."],
+        ["B", "That's a great idea. Sorry, I'm late — I have to run."],
+        ["A", "Go on. Let's talk about it this weekend. Bye!"]
+      ] },
+
+    { id: 43, title: "A photo shoot with real customers", tone: "good",
+      focus: "<strong>We've used… instead of…</strong> · Reactions: What a great idea! / Really? / How did it go?",
+      lines: [
+        ["A", "Thomy! Have you seen my new campaign?"],
+        ["B", "Not yet. Show me. Who are the models?"],
+        ["A", "That's the news! <b>We've used</b> our real customers, not models."],
+        ["B", "<b>Really? What a great idea!</b> How did you choose them?"],
+        ["A", "They sent us photos. We chose women of every size and age."],
+        ["B", "<b>That's beautiful.</b> How have people reacted?"],
+        ["A", "<b>We've had</b> hundreds of messages. Women say they feel represented."],
+        ["B", "<b>That's fantastic. Well done, Mili.</b>"],
+        ["A", "It's the campaign I'm most proud of."],
+        ["B", "It shows. Listen, I have to go."],
+        ["A", "Of course. Let's have a coffee next week. See you!"]
+      ] },
+
+    { id: 44, title: "A loyalty club for her customers", tone: "good",
+      focus: "<strong>I've created…</strong> · Reactions: How does it work? / That's clever! / Good idea!",
+      lines: [
+        ["A", "Hello Thomy! I've stolen an idea from your world of technology."],
+        ["B", "Ha! Which one?"],
+        ["A", "<b>I've created</b> a club for my regular customers."],
+        ["B", "<b>Really? How does it work?</b>"],
+        ["A", "They pay a small fee and they get discounts and early access."],
+        ["B", "<b>That's clever!</b> How many members have you got?"],
+        ["A", "Two hundred and forty, and they buy three times more."],
+        ["B", "<b>That's brilliant! Good for you.</b>"],
+        ["A", "I learnt it from you, so thank you!"],
+        ["B", "Then I want a commission! Right, I must run."],
+        ["A", "Ha! Dream on. See you on Sunday. Bye!"]
+      ] },
+
+    { id: 45, title: "She has been asked to teach at a design school", tone: "surprise",
+      focus: "<strong>I've been asked to…</strong> (passive) · Reactions: You? A teacher? / That's fantastic! / Will you accept?",
+      lines: [
+        ["A", "Thomy! Something strange has happened."],
+        ["B", "Strange? Good or bad?"],
+        ["A", "Good, I think. <b>I've been asked to</b> teach at a design school."],
+        ["B", "<b>Really? That's fantastic!</b> Are you going to accept?"],
+        ["A", "I don't know. I've never taught in a classroom."],
+        ["B", "<b>But you teach in your workshops!</b> It's the same thing."],
+        ["A", "That's true. And the students would be young designers."],
+        ["B", "<b>Then say yes. You'd be brilliant.</b>"],
+        ["A", "All right, you've convinced me. I'll call them tomorrow."],
+        ["B", "Good! Tell me what they say. I have to go now."],
+        ["A", "I will. Thanks for the push. Take care!"]
+      ] },
+
+    { id: 46, title: "A trip to Europe to buy fabric", tone: "good",
+      focus: "<strong>I've booked / I'm travelling…</strong> · Reactions: How exciting! / I'm jealous! / For how long?",
+      lines: [
+        ["A", "Hi Thomy! Guess where I'm going next month."],
+        ["B", "Somewhere nice? Brazil?"],
+        ["A", "Better! <b>I've booked</b> a trip to Italy to buy fabric."],
+        ["B", "<b>To Italy? How exciting! I'm so jealous!</b>"],
+        ["A", "It's work, not a holiday! But I'm staying five extra days."],
+        ["B", "<b>Of course you are!</b> How long have you been planning this?"],
+        ["A", "<b>I've been saving</b> for it for a year."],
+        ["B", "<b>Then enjoy every minute. You deserve it.</b>"],
+        ["A", "Thank you! I'll bring you something, I promise."],
+        ["B", "Just bring yourself back! Have a fantastic trip."],
+        ["A", "Thank you! I'll send you photos. Bye!"]
+      ] },
+
+    { id: 47, title: "The bank has refused her second loan", tone: "setback",
+      focus: "<strong>have refused / I've been trying…</strong> · Reactions: Oh no! / How unfair! / What now?",
+      lines: [
+        ["A", "Thomy! Bad news, I'm afraid."],
+        ["B", "Oh no. What has happened?"],
+        ["A", "<b>The bank has refused</b> my second loan."],
+        ["B", "<b>Really? That's a pity.</b> Did they say why?"],
+        ["A", "They say my business is too young."],
+        ["B", "<b>How unfair!</b> But you've been growing every month!"],
+        ["A", "I know. <b>I've been trying</b> to explain that for weeks."],
+        ["B", "<b>That's frustrating.</b> What are you going to do now?"],
+        ["A", "Grow more slowly. It's not the end of the world."],
+        ["B", "That's the right attitude. Call me if I can help."],
+        ["A", "Thanks, Thomy. See you next week. Bye!"]
+      ] },
+
+    { id: 48, title: "Her clothes are worn on television", tone: "surprise",
+      focus: "<strong>are being worn / has worn…</strong> · Reactions: On TV? / No way! / Did you know?",
+      lines: [
+        ["A", "Hi Thomy! Did you watch the programme last night?"],
+        ["B", "Which one? I was working, as always."],
+        ["A", "The actress was wearing <b>my</b> dress! <b>They've used</b> my clothes on TV!"],
+        ["B", "<b>On television? No way!</b> Did you know before?"],
+        ["A", "No! A friend called me and I nearly dropped the phone."],
+        ["B", "<b>That's incredible! Congratulations!</b>"],
+        ["A", "<b>I've received</b> messages all night. My phone is destroyed!"],
+        ["B", "<b>What a fantastic problem to have!</b>"],
+        ["A", "It is! Now I have to produce like crazy."],
+        ["B", "A wonderful problem to have! Sorry, I have to run."],
+        ["A", "Me too. Let's celebrate at the weekend. See you!"]
+      ] },
+
+    { id: 49, title: "She has been able to help her parents", tone: "good",
+      focus: "<strong>I've been able to…</strong> · personal · Reactions: That's beautiful! / How lovely! / They must be proud!",
+      lines: [
+        ["A", "Thomy! I want to tell you the best news of my life."],
+        ["B", "The best? Now you have to tell me."],
+        ["A", "<b>I've been able to</b> help my parents with the money from the brand."],
+        ["B", "<b>Really? That's beautiful, Mili.</b>"],
+        ["A", "They lent me the first money, five years ago."],
+        ["B", "<b>I remember. And now you've returned it!</b>"],
+        ["A", "Everything, and a little more. My dad cried."],
+        ["B", "<b>They must be so proud of you.</b>"],
+        ["A", "They are. That's worth more than any sale."],
+        ["B", "It certainly is. Listen, I must go."],
+        ["A", "Me too. Let's have dinner with them one day. Bye!"]
+      ] },
+
+    { id: 50, title: "Five years of the brand", tone: "good",
+      focus: "<strong>It's been five years since…</strong> · <em>used to</em> vs now · Reactions: Five years already? / Time flies! / Congratulations!",
+      lines: [
+        ["A", "Thomy! Do you know what day it is today?"],
+        ["B", "No… should I? Is it your birthday?"],
+        ["A", "It's five years since I sold my first dress!"],
+        ["B", "<b>Five years already? Time flies! Congratulations!</b>"],
+        ["A", "I <b>used to</b> sew in my bedroom. Now we have a shop and six employees."],
+        ["B", "<b>That's incredible. You've come so far.</b>"],
+        ["A", "<b>I've been thinking</b> about it all day. Sometimes I can't believe it."],
+        ["B", "<b>You should be very proud of yourself.</b> I certainly am."],
+        ["A", "Thank you. Let's celebrate — dinner is on me!"],
+        ["B", "I won't say no! Friday at nine?"],
+        ["A", "Friday at nine. I have to run now — see you then!"]
+      ] },
+
+  ];
+
+  const DECKS = [
+    { data: THOMY_NEWS, A: "Thomy", B: "Mili" },
+    { data: MILI_NEWS, A: "Mili", B: "Thomy" },
+  ];
+  const TONE_LABEL = { good: "good news", surprise: "surprising", setback: "setback" };
+
+  const state = { deck: 1, mask: "none", tone: "all", q: "" };
+  const deckEl = document.getElementById("deck");
+  const countEl = document.getElementById("count");
+
+  function matches(d) {
+    if (state.tone !== "all" && d.tone !== state.tone) return false;
+    if (!state.q) return true;
+    const hay = (d.title + " " + d.focus + " " + d.lines.map(l => l[1]).join(" ")).toLowerCase();
+    return hay.split(/\s+/).length >= 0 && hay.includes(state.q);
+  }
+
+  function render() {
+    const { data, A, B } = DECKS[state.deck];
+    const list = data.filter(matches);
+    deckEl.className = "deck" + (state.mask === "none" ? "" : " mask-" + state.mask);
+    countEl.textContent = list.length + " / " + data.length + " dialogues";
+
+    if (!list.length) {
+      deckEl.innerHTML = '<p class="empty">No dialogues match that search.</p>';
+      return;
+    }
+    deckEl.innerHTML = list.map(d => `
+      <article class="card" id="d${state.deck}-${d.id}">
+        <div class="card-head">
+          <span class="num">${String(d.id).padStart(2, "0")}</span>
+          <h2>${d.title}</h2>
+          <span class="tone ${d.tone}">${TONE_LABEL[d.tone]}</span>
+        </div>
+        <div class="turns">
+          ${d.lines.map(([role, text]) => `
+            <div class="turn" data-role="${role}">
+              <span class="who">${role === "A" ? A : B}</span>
+              <p class="txt">${text}</p>
+            </div>`).join("")}
+        </div>
+        <p class="key"><strong>Key language:</strong> ${d.focus}</p>
+      </article>`).join("");
+  }
+
+  deckEl.addEventListener("click", e => {
+    const turn = e.target.closest(".turn");
+    if (!turn || state.mask === "none" || turn.dataset.role !== state.mask) return;
+    turn.classList.toggle("revealed");
+  });
+
+  document.getElementById("deckSeg").addEventListener("click", e => {
+    const btn = e.target.closest("button"); if (!btn) return;
+    state.deck = Number(btn.dataset.deck);
+    [...e.currentTarget.children].forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("maskSeg").addEventListener("click", e => {
+    const btn = e.target.closest("button"); if (!btn) return;
+    state.mask = btn.dataset.mask;
+    [...e.currentTarget.children].forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      state.tone = chip.dataset.tone;
+      document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+      render();
+    });
+  });
+
+  document.getElementById("search").addEventListener("input", e => {
+    state.q = e.target.value.trim().toLowerCase();
+    render();
+  });
+
+  document.getElementById("randomBtn").addEventListener("click", () => {
+    const cards = deckEl.querySelectorAll(".card");
+    if (!cards.length) return;
+    const pick = cards[Math.floor(Math.random() * cards.length)];
+    pick.scrollIntoView({ behavior: "smooth", block: "center" });
+    pick.classList.remove("flash"); void pick.offsetWidth; pick.classList.add("flash");
+  });
+
+  render();
+</script>
